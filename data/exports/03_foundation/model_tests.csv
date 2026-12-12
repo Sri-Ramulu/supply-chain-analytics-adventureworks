@@ -1,0 +1,14 @@
+test_order,model_table,grain,model_rows,source_rows,duplicates,orphans,result
+0,dim_product,One row per product,504,504,0,0,✅ Pass
+1,dim_subcategory,One row per subcategory,37,37,0,0,✅ Pass
+2,dim_category,One row per category,4,4,0,0,✅ Pass
+3,dim_vendor,One row per vendor,104,104,0,0,✅ Pass
+4,dim_location,One row per stock location or work center,14,14,0,0,✅ Pass
+5,dim_date,"One row per calendar day, no gap",1286,1286,0,0,✅ Pass
+6,fact_work_order,One row per work order,72591,72591,0,0,✅ Pass
+7,fact_work_order_step,One row per work order step,67131,67131,0,0,✅ Pass
+8,fact_sales_line,One row per customer order line,121317,121317,0,0,✅ Pass
+9,fact_purchase_line,One row per purchase order line,8845,8845,0,0,✅ Pass
+10,fact_stock_on_hand,"One row per product per location, today",1069,1069,0,0,✅ Pass
+11,bridge_bill_of_materials,One row per part an assembly needs today,2383,2383,0,0,✅ Pass
+12,bridge_product_vendor,One row per product per vendor,460,460,0,0,✅ Pass

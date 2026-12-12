@@ -1,0 +1,9 @@
+layer,tool,location,role
+1 · Raw: Extract → Staging,"Tab-separated files, read in place",data/raw/ → staging.*,"Copy the source as-is, 1:1, no business logic"
+2 · Clean: Transform,DuckDB tables,data/warehouse/adventureworks.duckdb → transform.*,"Clean, deduplicate, cast data types, conform keys"
+3 · Business: Load → Presentation,"DuckDB tables, snowflake schema",data/warehouse/adventureworks.duckdb → presentation.*,"The dimensional model plus KPIs, ready for dashboards"
+Catalog,DuckDB schema,data/warehouse/adventureworks.duckdb → catalog.*,"Evidence, descriptions and tags from every step"
+Engine,DuckDB,Inside the notebook,SQL over one database file; no server to run
+Exports,CSV,data/exports/,"Small tables for Excel, Power BI and Tableau"
+Source,Oracle Autonomous Database on OCI,Schema ADVENTUREWORKS,System of record: the 14 tables with Microsoft's keys
+Warehouse,Snowflake,Database ADVENTUREWORKS,"Keeps every layer the notebook puts back, and counts it back"

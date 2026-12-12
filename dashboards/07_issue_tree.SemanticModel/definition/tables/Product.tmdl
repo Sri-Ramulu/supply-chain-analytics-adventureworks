@@ -1,0 +1,74 @@
+/// One row per product subcategory; sub-assemblies carry no category in the source and form their own group
+table Product
+	lineageTag: 4b5bd301-a137-511a-9b40-894b2f60905c
+
+	column subcategory
+		dataType: string
+		lineageTag: 0e6c93d7-f12c-5963-8fce-e7684622087a
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = User
+
+	column group_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3f23e0f-fb69-5975-b8c8-3781f3aa1a75
+		summarizeBy: none
+		sourceColumn: group_no
+
+		annotation SummarizationSetBy = User
+
+	column product_group
+		dataType: string
+		lineageTag: 016a8ffc-15e5-54ca-9fbe-c1551b764ce4
+		summarizeBy: none
+		sourceColumn: product_group
+		sortByColumn: group_no
+
+		annotation SummarizationSetBy = User
+
+	column product_line
+		dataType: string
+		lineageTag: f0586689-31b0-5e0d-a63b-d80cc3b4b776
+		summarizeBy: none
+		sourceColumn: product_line
+		sortByColumn: line_no
+
+		annotation SummarizationSetBy = User
+
+	column line_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ddc2e20c-a322-51ab-9260-77285a8afc1e
+		summarizeBy: none
+		sourceColumn: line_no
+
+		annotation SummarizationSetBy = User
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [subcategory = text, group_no = Int64.Type, product_group = text, product_line = text, line_no = Int64.Type], {
+				        {"Mountain Bikes", 1, "Bikes", "Mountain bikes", 2},
+				        {"Road Bikes", 1, "Bikes", "Road bikes", 1},
+				        {"Touring Bikes", 1, "Bikes", "Touring bikes", 3},
+				        {"Bottom Brackets", 2, "Components", "Other parts", 6},
+				        {"Cranksets", 2, "Components", "Other parts", 6},
+				        {"Derailleurs", 2, "Components", "Other parts", 6},
+				        {"Forks", 2, "Components", "Other parts", 6},
+				        {"Handlebars", 2, "Components", "Other parts", 6},
+				        {"Headsets", 2, "Components", "Other parts", 6},
+				        {"Mountain Frames", 2, "Components", "Frames", 4},
+				        {"Road Frames", 2, "Components", "Frames", 4},
+				        {"Touring Frames", 2, "Components", "Frames", 4},
+				        {"Wheels", 2, "Components", "Wheels", 5},
+				        {"Sub-assemblies", 3, "Sub-assemblies", "Sub-assemblies", 7}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

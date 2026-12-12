@@ -1,0 +1,32 @@
+route,qty_band,orders,late_share,p50,p80,p90,p95
+Final Assembly,1-4,8590,0.5014,12.0000,20.0000,26.0000,30.0000
+Final Assembly,100+,105,1.0000,16.0000,16.0000,16.0000,16.0000
+Final Assembly,20-99,863,1.0000,16.0000,16.0000,16.0000,16.0000
+Final Assembly,5-19,167,0.9341,16.0000,16.0000,16.0000,18.0000
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,1-4,565,0.5097,12.0000,20.0000,26.0000,28.0000
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,100+,12,0.6003,14.0000,20.0000,24.0000,28.0000
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,20-99,96,1.0000,16.0000,16.0000,16.0000,16.0000
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,5-19,25,0.6003,14.0000,20.0000,24.0000,28.0000
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,1-4,462,0.4935,11.0000,22.0000,26.0000,28.0000
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,100+,2,0.5696,14.0000,20.0000,26.0000,28.0000
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,20-99,72,1.0000,16.0000,16.0000,16.0000,16.0000
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,5-19,10,0.5696,14.0000,20.0000,26.0000,28.0000
+Frame Forming > Frame Welding > Subassembly,1-4,2359,0.4930,11.0000,20.0000,26.0000,30.0000
+Frame Forming > Frame Welding > Subassembly,100+,145,1.0000,16.0000,16.0000,16.0000,16.0000
+Frame Forming > Frame Welding > Subassembly,20-99,75,1.0000,16.0000,16.0000,16.0000,16.0000
+Frame Forming > Frame Welding > Subassembly,5-19,894,0.5201,12.0000,20.0000,26.0000,28.0000
+Frame Forming > Subassembly,1-4,839,0.4875,11.0000,20.0000,26.0000,30.0000
+Frame Forming > Subassembly,100+,97,1.0000,16.0000,16.0000,16.0000,16.0000
+Frame Forming > Subassembly,20-99,278,0.5576,12.0000,20.0000,26.0000,28.3000
+Frame Forming > Subassembly,5-19,1454,0.4959,11.0000,20.0000,26.0000,30.0000
+No production steps,1-4,8121,0.0000,10.0000,10.0000,10.0000,10.0000
+No production steps,100+,1152,0.0000,10.0000,10.0000,10.0000,10.0000
+No production steps,20-99,5826,0.0000,10.0000,10.0000,10.0000,10.0000
+No production steps,5-19,6287,0.0000,10.0000,10.0000,10.0000,10.0000
+Subassembly,1-4,5940,0.4854,11.0000,20.0000,26.0000,30.0000
+Subassembly,100+,437,1.0000,16.0000,16.0000,16.0000,16.0000
+Subassembly,20-99,549,0.6557,16.0000,18.0000,24.0000,28.0000
+Subassembly,5-19,5050,0.5061,12.0000,20.0000,26.0000,30.0000
+Subassembly > Final Assembly,1-4,2576,0.4899,11.0000,20.0000,26.0000,30.0000
+Subassembly > Final Assembly,100+,152,1.0000,16.0000,16.0000,16.0000,16.0000
+Subassembly > Final Assembly,5-19,831,0.5162,12.0000,20.0000,26.0000,28.0000

@@ -1,0 +1,29 @@
+location_name,available_hours,plan,working_days,peak_hours,avg_hours,days_over_capacity
+Debur and Polish,120.0,With allowance,45,11.0,3.0,0
+Debur and Polish,120.0,Today,43,10.0,3.1,0
+Final Assembly,120.0,With allowance,47,444.0,132.9,38
+Final Assembly,120.0,Today,43,312.0,145.2,38
+Frame Forming,96.0,With allowance,45,155.8,54.0,1
+Frame Forming,96.0,Today,43,110.7,56.5,1
+Frame Welding,108.0,With allowance,45,101.5,32.7,0
+Frame Welding,108.0,Today,43,77.0,34.2,0
+Paint,120.0,With allowance,37,10.0,3.4,0
+Paint,120.0,Today,37,10.0,3.4,0
+Specialized Paint,80.0,With allowance,41,12.0,3.5,0
+Specialized Paint,80.0,Today,42,10.0,3.4,0
+Subassembly,120.0,With allowance,45,288.0,122.0,21
+Subassembly,120.0,Today,43,186.0,127.7,32
+Debur and Polish,120.0,Leveled,45,8.0,3.0,0
+Final Assembly,120.0,Leveled,47,272.0,132.9,38
+Frame Forming,96.0,Leveled,45,90.2,54.0,0
+Frame Welding,108.0,Leveled,45,63.0,32.7,0
+Paint,120.0,Leveled,37,6.0,3.4,0
+Specialized Paint,80.0,Leveled,41,10.0,3.5,0
+Subassembly,120.0,Leveled,45,186.0,122.0,22
+Debur and Polish,120.0,Backward-scheduled,45,8.0,3.0,0
+Final Assembly,120.0,Backward-scheduled,47,272.0,132.9,38
+Frame Forming,96.0,Backward-scheduled,54,90.2,45.0,0
+Frame Welding,108.0,Backward-scheduled,47,59.5,31.3,0
+Paint,120.0,Backward-scheduled,37,6.0,3.4,0
+Specialized Paint,80.0,Backward-scheduled,41,10.0,3.5,0
+Subassembly,120.0,Backward-scheduled,54,180.0,101.7,20

@@ -1,0 +1,7 @@
+product_group,plan,on_time_pct
+Bikes,Today: 11 days,48.5637
+Components,Today: 11 days,69.4853
+Sub-assemblies,Today: 11 days,85.9375
+Bikes,With the allowance (P85),92.1903
+Components,With the allowance (P85),95.3023
+Sub-assemblies,With the allowance (P85),97.6103

@@ -1,0 +1,14 @@
+rule_order,rule_group,rule,file,rows_tested,broken,result
+1,Arithmetic,Line total = units × price × (1 − discount),SalesOrderDetail,121317,0,✅ Pass
+2,Arithmetic,Line total = units × price,PurchaseOrderDetail,8845,0,✅ Pass
+3,Arithmetic,Stocked units = received − rejected,PurchaseOrderDetail,8845,0,✅ Pass
+4,Arithmetic,Received units do not exceed ordered units,PurchaseOrderDetail,8845,0,✅ Pass
+5,Arithmetic,Stocked units = ordered − scrapped,WorkOrder,72591,0,✅ Pass
+6,Completeness,Every work order has an end date,WorkOrder,72591,0,✅ Pass
+7,Completeness,Every bought product has a vendor,Product,265,0,✅ Pass
+8,Completeness,Every made product has a bill of materials,Product,239,1,⚠️ Gap
+9,Completeness,Every product has a stock record,Product,504,72,⚠️ Gap
+10,Completeness,Every product has a cost,Product,504,200,⚠️ Gap
+11,Date order,Ship date is on or after the order date,SalesOrderHeader,31465,0,✅ Pass
+12,Date order,Start date ≤ end date and start date ≤ due date,WorkOrder,72591,0,✅ Pass
+13,Date order,Purchase due date is on or after the order date,PurchaseOrderDetail,8845,7,⚠️ Gap

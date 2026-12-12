@@ -1,0 +1,32 @@
+route,qty_band,orders_24_months,allowance_days
+Final Assembly,1-4,8590,24.0
+Final Assembly,100+,105,16.0
+Final Assembly,20-99,863,16.0
+Final Assembly,5-19,167,16.0
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,1-4,565,22.0
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,100+,12,22.0
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,20-99,96,16.0
+Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,5-19,25,22.0
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,1-4,462,24.0
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,100+,2,22.0
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,20-99,72,16.0
+Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,5-19,10,22.0
+Frame Forming > Frame Welding > Subassembly,1-4,2359,24.0
+Frame Forming > Frame Welding > Subassembly,100+,145,16.0
+Frame Forming > Frame Welding > Subassembly,20-99,75,16.0
+Frame Forming > Frame Welding > Subassembly,5-19,894,22.0
+Frame Forming > Subassembly,1-4,839,22.0
+Frame Forming > Subassembly,100+,97,16.0
+Frame Forming > Subassembly,20-99,278,22.0
+Frame Forming > Subassembly,5-19,1454,24.0
+No production steps,1-4,8121,10.0
+No production steps,100+,1152,10.0
+No production steps,20-99,5826,10.0
+No production steps,5-19,6287,10.0
+Subassembly,1-4,5940,24.0
+Subassembly,100+,437,16.0
+Subassembly,20-99,549,22.0
+Subassembly,5-19,5050,24.0
+Subassembly > Final Assembly,1-4,2576,24.0
+Subassembly > Final Assembly,100+,152,16.0
+Subassembly > Final Assembly,5-19,831,22.0

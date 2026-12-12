@@ -1,0 +1,50 @@
+/// The four lines Stage 3 hands to the next stage; the wording is in the measure, so every number in it is live
+table Story
+	lineageTag: f116428e-32c0-5946-b508-dec5341d9f27
+
+	/// One sentence per row of the Story table, written from the measures
+	measure 'What the data says' =
+			VAR n = SELECTEDVALUE ( Story[n] )
+			RETURN
+			    SWITCH (
+			        n,
+			        1, "Every work order is allowed " & FORMAT ( [Days allowed], "0" ) & " days. With production steps it never takes fewer: " & FORMAT ( [On-time rate with production steps, current], "0.0%" ) & " take exactly " & FORMAT ( [Fastest with production steps], "0" ) & ", the rest up to " & FORMAT ( [Slowest with production steps], "0" ) & " (" & FORMAT ( [Days taken with production steps], "0.0" ) & " on average). Without steps it always takes " & FORMAT ( [Days taken without production steps], "0" ) & ".",
+			        2, "The plant did not slow down. The on-time rate fell " & FORMAT ( - [Change in on-time rate], "0.0" ) & " points because work orders with production steps grew from " & FORMAT ( [Share with production steps, previous], "0.0%" ) & " to " & FORMAT ( [Share with production steps, current], "0.0%" ) & " of all work orders. That mix took off " & FORMAT ( - [Mix effect], "0.0" ) & " points; their late rate eased and gave back " & FORMAT ( [Rate effect], "0.0" ) & ".",
+			        3, "The plan gives every product the same allowance, so each shift toward products with production steps lowers the on-time rate. Bikes took off " & FORMAT ( - [Bikes · change in on-time rate], "0.0" ) & " points, " & FORMAT ( - [Touring Bikes · change in on-time rate], "0.0" ) & " of them from the Touring Bikes line that started inside the window.",
+			        4, "How many days will each work order really take, and which ones will finish late?"
+			    )
+		lineageTag: a5b90786-221a-518a-b919-915569ee7431
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdc60a04-284f-579a-90d7-2ca3d89aa075
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column reads_as
+		dataType: string
+		lineageTag: aa4e7ec8-f4b4-5652-9f71-2ff2b2e779d9
+		summarizeBy: none
+		sourceColumn: reads_as
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	partition Story = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, reads_as = text], {
+				        {1, "Root cause"},
+				        {2, "Insight"},
+				        {3, "Complication"},
+				        {4, "Question for Notebook 2"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

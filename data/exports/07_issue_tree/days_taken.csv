@@ -1,0 +1,308 @@
+period,product_group,subcategory,production_steps,days_taken,work_orders,finished_late
+Current,Bikes,Mountain Bikes,With production steps,11,1016,0
+Current,Bikes,Mountain Bikes,With production steps,12,131,131
+Current,Bikes,Mountain Bikes,With production steps,14,131,131
+Current,Bikes,Mountain Bikes,With production steps,16,292,292
+Current,Bikes,Mountain Bikes,With production steps,18,156,156
+Current,Bikes,Mountain Bikes,With production steps,20,135,135
+Current,Bikes,Mountain Bikes,With production steps,22,69,69
+Current,Bikes,Mountain Bikes,With production steps,24,73,73
+Current,Bikes,Mountain Bikes,With production steps,26,68,68
+Current,Bikes,Mountain Bikes,With production steps,28,76,76
+Current,Bikes,Mountain Bikes,With production steps,30,79,79
+Current,Bikes,Mountain Bikes,With production steps,32,46,46
+Current,Bikes,Road Bikes,With production steps,11,1315,0
+Current,Bikes,Road Bikes,With production steps,12,189,189
+Current,Bikes,Road Bikes,With production steps,14,201,201
+Current,Bikes,Road Bikes,With production steps,16,334,334
+Current,Bikes,Road Bikes,With production steps,18,186,186
+Current,Bikes,Road Bikes,With production steps,20,172,172
+Current,Bikes,Road Bikes,With production steps,22,104,104
+Current,Bikes,Road Bikes,With production steps,24,88,88
+Current,Bikes,Road Bikes,With production steps,26,85,85
+Current,Bikes,Road Bikes,With production steps,28,85,85
+Current,Bikes,Road Bikes,With production steps,30,87,87
+Current,Bikes,Road Bikes,With production steps,32,54,54
+Current,Bikes,Touring Bikes,With production steps,11,739,0
+Current,Bikes,Touring Bikes,With production steps,12,107,107
+Current,Bikes,Touring Bikes,With production steps,14,89,89
+Current,Bikes,Touring Bikes,With production steps,16,283,283
+Current,Bikes,Touring Bikes,With production steps,18,105,105
+Current,Bikes,Touring Bikes,With production steps,20,103,103
+Current,Bikes,Touring Bikes,With production steps,22,57,57
+Current,Bikes,Touring Bikes,With production steps,24,57,57
+Current,Bikes,Touring Bikes,With production steps,26,43,43
+Current,Bikes,Touring Bikes,With production steps,28,47,47
+Current,Bikes,Touring Bikes,With production steps,30,60,60
+Current,Bikes,Touring Bikes,With production steps,32,31,31
+Current,Components,Bottom Brackets,With production steps,11,531,0
+Current,Components,Bottom Brackets,With production steps,12,71,71
+Current,Components,Bottom Brackets,With production steps,14,72,72
+Current,Components,Bottom Brackets,With production steps,16,91,91
+Current,Components,Bottom Brackets,With production steps,18,71,71
+Current,Components,Bottom Brackets,With production steps,20,72,72
+Current,Components,Bottom Brackets,With production steps,22,36,36
+Current,Components,Bottom Brackets,With production steps,24,36,36
+Current,Components,Bottom Brackets,With production steps,26,36,36
+Current,Components,Bottom Brackets,With production steps,28,36,36
+Current,Components,Bottom Brackets,With production steps,30,35,35
+Current,Components,Bottom Brackets,With production steps,32,21,21
+Current,Components,Cranksets,With production steps,11,482,0
+Current,Components,Cranksets,With production steps,12,66,66
+Current,Components,Cranksets,With production steps,14,63,63
+Current,Components,Cranksets,With production steps,16,89,89
+Current,Components,Cranksets,With production steps,18,66,66
+Current,Components,Cranksets,With production steps,20,65,65
+Current,Components,Cranksets,With production steps,22,32,32
+Current,Components,Cranksets,With production steps,24,33,33
+Current,Components,Cranksets,With production steps,26,32,32
+Current,Components,Cranksets,With production steps,28,31,31
+Current,Components,Cranksets,With production steps,30,32,32
+Current,Components,Cranksets,With production steps,32,21,21
+Current,Components,Derailleurs,With production steps,11,356,0
+Current,Components,Derailleurs,With production steps,12,48,48
+Current,Components,Derailleurs,With production steps,14,48,48
+Current,Components,Derailleurs,With production steps,16,67,67
+Current,Components,Derailleurs,With production steps,18,48,48
+Current,Components,Derailleurs,With production steps,20,48,48
+Current,Components,Derailleurs,With production steps,22,24,24
+Current,Components,Derailleurs,With production steps,24,24,24
+Current,Components,Derailleurs,With production steps,26,24,24
+Current,Components,Derailleurs,With production steps,28,24,24
+Current,Components,Derailleurs,With production steps,30,24,24
+Current,Components,Derailleurs,With production steps,32,14,14
+Current,Components,Forks,With production steps,11,530,0
+Current,Components,Forks,With production steps,12,69,69
+Current,Components,Forks,With production steps,14,71,71
+Current,Components,Forks,With production steps,16,74,74
+Current,Components,Forks,With production steps,18,71,71
+Current,Components,Forks,With production steps,20,70,70
+Current,Components,Forks,With production steps,22,36,36
+Current,Components,Forks,With production steps,24,34,34
+Current,Components,Forks,With production steps,26,35,35
+Current,Components,Forks,With production steps,28,36,36
+Current,Components,Forks,With production steps,30,36,36
+Current,Components,Forks,With production steps,32,21,21
+Current,Components,Handlebars,With production steps,11,1074,0
+Current,Components,Handlebars,With production steps,12,144,144
+Current,Components,Handlebars,With production steps,14,147,147
+Current,Components,Handlebars,With production steps,16,211,211
+Current,Components,Handlebars,With production steps,18,148,148
+Current,Components,Handlebars,With production steps,20,145,145
+Current,Components,Handlebars,With production steps,22,74,74
+Current,Components,Handlebars,With production steps,24,73,73
+Current,Components,Handlebars,With production steps,26,70,70
+Current,Components,Handlebars,With production steps,28,78,78
+Current,Components,Handlebars,With production steps,30,76,76
+Current,Components,Handlebars,With production steps,32,45,45
+Current,Components,Headsets,With production steps,11,482,0
+Current,Components,Headsets,With production steps,12,66,66
+Current,Components,Headsets,With production steps,14,63,63
+Current,Components,Headsets,With production steps,16,66,66
+Current,Components,Headsets,With production steps,18,66,66
+Current,Components,Headsets,With production steps,20,65,65
+Current,Components,Headsets,With production steps,22,32,32
+Current,Components,Headsets,With production steps,24,33,33
+Current,Components,Headsets,With production steps,26,32,32
+Current,Components,Headsets,With production steps,28,31,31
+Current,Components,Headsets,With production steps,30,32,32
+Current,Components,Headsets,With production steps,32,21,21
+Current,Components,Mountain Frames,No production steps,10,1738,0
+Current,Components,Mountain Frames,With production steps,11,302,0
+Current,Components,Mountain Frames,With production steps,12,43,43
+Current,Components,Mountain Frames,With production steps,14,41,41
+Current,Components,Mountain Frames,With production steps,16,115,115
+Current,Components,Mountain Frames,With production steps,18,46,46
+Current,Components,Mountain Frames,With production steps,20,43,43
+Current,Components,Mountain Frames,With production steps,22,21,21
+Current,Components,Mountain Frames,With production steps,24,21,21
+Current,Components,Mountain Frames,With production steps,26,21,21
+Current,Components,Mountain Frames,With production steps,28,25,25
+Current,Components,Mountain Frames,With production steps,30,18,18
+Current,Components,Mountain Frames,With production steps,32,9,9
+Current,Components,Road Frames,No production steps,10,2598,0
+Current,Components,Road Frames,With production steps,11,70,0
+Current,Components,Road Frames,With production steps,12,11,11
+Current,Components,Road Frames,With production steps,14,8,8
+Current,Components,Road Frames,With production steps,16,31,31
+Current,Components,Road Frames,With production steps,18,9,9
+Current,Components,Road Frames,With production steps,20,12,12
+Current,Components,Road Frames,With production steps,22,8,8
+Current,Components,Road Frames,With production steps,24,5,5
+Current,Components,Road Frames,With production steps,26,4,4
+Current,Components,Road Frames,With production steps,28,5,5
+Current,Components,Road Frames,With production steps,30,4,4
+Current,Components,Road Frames,With production steps,32,2,2
+Current,Components,Touring Frames,No production steps,10,1723,0
+Current,Components,Wheels,With production steps,11,1938,0
+Current,Components,Wheels,With production steps,12,256,256
+Current,Components,Wheels,With production steps,14,264,264
+Current,Components,Wheels,With production steps,16,284,284
+Current,Components,Wheels,With production steps,18,260,260
+Current,Components,Wheels,With production steps,20,256,256
+Current,Components,Wheels,With production steps,22,132,132
+Current,Components,Wheels,With production steps,24,132,132
+Current,Components,Wheels,With production steps,26,128,128
+Current,Components,Wheels,With production steps,28,136,136
+Current,Components,Wheels,With production steps,30,132,132
+Current,Components,Wheels,With production steps,32,82,82
+Current,Sub-assemblies,Sub-assemblies,No production steps,10,6523,0
+Current,Sub-assemblies,Sub-assemblies,With production steps,11,1165,0
+Current,Sub-assemblies,Sub-assemblies,With production steps,12,155,155
+Current,Sub-assemblies,Sub-assemblies,With production steps,14,159,159
+Current,Sub-assemblies,Sub-assemblies,With production steps,16,170,170
+Current,Sub-assemblies,Sub-assemblies,With production steps,18,161,161
+Current,Sub-assemblies,Sub-assemblies,With production steps,20,155,155
+Current,Sub-assemblies,Sub-assemblies,With production steps,22,81,81
+Current,Sub-assemblies,Sub-assemblies,With production steps,24,81,81
+Current,Sub-assemblies,Sub-assemblies,With production steps,26,74,74
+Current,Sub-assemblies,Sub-assemblies,With production steps,28,80,80
+Current,Sub-assemblies,Sub-assemblies,With production steps,30,81,81
+Current,Sub-assemblies,Sub-assemblies,With production steps,32,50,50
+Previous,Bikes,Mountain Bikes,With production steps,11,386,0
+Previous,Bikes,Mountain Bikes,With production steps,12,41,41
+Previous,Bikes,Mountain Bikes,With production steps,14,43,43
+Previous,Bikes,Mountain Bikes,With production steps,16,138,138
+Previous,Bikes,Mountain Bikes,With production steps,18,50,50
+Previous,Bikes,Mountain Bikes,With production steps,20,46,46
+Previous,Bikes,Mountain Bikes,With production steps,22,25,25
+Previous,Bikes,Mountain Bikes,With production steps,24,28,28
+Previous,Bikes,Mountain Bikes,With production steps,26,29,29
+Previous,Bikes,Mountain Bikes,With production steps,28,34,34
+Previous,Bikes,Mountain Bikes,With production steps,30,15,15
+Previous,Bikes,Mountain Bikes,With production steps,32,17,17
+Previous,Bikes,Road Bikes,With production steps,11,838,0
+Previous,Bikes,Road Bikes,With production steps,12,118,118
+Previous,Bikes,Road Bikes,With production steps,14,129,129
+Previous,Bikes,Road Bikes,With production steps,16,356,356
+Previous,Bikes,Road Bikes,With production steps,18,120,120
+Previous,Bikes,Road Bikes,With production steps,20,113,113
+Previous,Bikes,Road Bikes,With production steps,22,58,58
+Previous,Bikes,Road Bikes,With production steps,24,41,41
+Previous,Bikes,Road Bikes,With production steps,26,60,60
+Previous,Bikes,Road Bikes,With production steps,28,67,67
+Previous,Bikes,Road Bikes,With production steps,30,45,45
+Previous,Bikes,Road Bikes,With production steps,32,35,35
+Previous,Components,Bottom Brackets,With production steps,11,461,0
+Previous,Components,Bottom Brackets,With production steps,12,60,60
+Previous,Components,Bottom Brackets,With production steps,14,61,61
+Previous,Components,Bottom Brackets,With production steps,16,64,64
+Previous,Components,Bottom Brackets,With production steps,18,65,65
+Previous,Components,Bottom Brackets,With production steps,20,60,60
+Previous,Components,Bottom Brackets,With production steps,22,34,34
+Previous,Components,Bottom Brackets,With production steps,24,32,32
+Previous,Components,Bottom Brackets,With production steps,26,32,32
+Previous,Components,Bottom Brackets,With production steps,28,32,32
+Previous,Components,Bottom Brackets,With production steps,30,29,29
+Previous,Components,Bottom Brackets,With production steps,32,19,19
+Previous,Components,Cranksets,With production steps,11,193,0
+Previous,Components,Cranksets,With production steps,12,26,26
+Previous,Components,Cranksets,With production steps,14,26,26
+Previous,Components,Cranksets,With production steps,16,26,26
+Previous,Components,Cranksets,With production steps,18,27,27
+Previous,Components,Cranksets,With production steps,20,26,26
+Previous,Components,Cranksets,With production steps,22,13,13
+Previous,Components,Cranksets,With production steps,24,12,12
+Previous,Components,Cranksets,With production steps,26,12,12
+Previous,Components,Cranksets,With production steps,28,13,13
+Previous,Components,Cranksets,With production steps,30,12,12
+Previous,Components,Cranksets,With production steps,32,7,7
+Previous,Components,Derailleurs,With production steps,11,360,0
+Previous,Components,Derailleurs,With production steps,12,48,48
+Previous,Components,Derailleurs,With production steps,14,48,48
+Previous,Components,Derailleurs,With production steps,16,48,48
+Previous,Components,Derailleurs,With production steps,18,48,48
+Previous,Components,Derailleurs,With production steps,20,48,48
+Previous,Components,Derailleurs,With production steps,22,24,24
+Previous,Components,Derailleurs,With production steps,24,24,24
+Previous,Components,Derailleurs,With production steps,26,24,24
+Previous,Components,Derailleurs,With production steps,28,24,24
+Previous,Components,Derailleurs,With production steps,30,22,22
+Previous,Components,Derailleurs,With production steps,32,14,14
+Previous,Components,Forks,With production steps,11,398,0
+Previous,Components,Forks,With production steps,12,53,53
+Previous,Components,Forks,With production steps,14,54,54
+Previous,Components,Forks,With production steps,16,82,82
+Previous,Components,Forks,With production steps,18,58,58
+Previous,Components,Forks,With production steps,20,52,52
+Previous,Components,Forks,With production steps,22,30,30
+Previous,Components,Forks,With production steps,24,24,24
+Previous,Components,Forks,With production steps,26,26,26
+Previous,Components,Forks,With production steps,28,27,27
+Previous,Components,Forks,With production steps,30,22,22
+Previous,Components,Forks,With production steps,32,17,17
+Previous,Components,Handlebars,With production steps,11,551,0
+Previous,Components,Handlebars,With production steps,12,70,70
+Previous,Components,Handlebars,With production steps,14,75,75
+Previous,Components,Handlebars,With production steps,16,136,136
+Previous,Components,Handlebars,With production steps,18,79,79
+Previous,Components,Handlebars,With production steps,20,70,70
+Previous,Components,Handlebars,With production steps,22,41,41
+Previous,Components,Handlebars,With production steps,24,36,36
+Previous,Components,Handlebars,With production steps,26,38,38
+Previous,Components,Handlebars,With production steps,28,38,38
+Previous,Components,Handlebars,With production steps,30,31,31
+Previous,Components,Handlebars,With production steps,32,23,23
+Previous,Components,Headsets,With production steps,11,193,0
+Previous,Components,Headsets,With production steps,12,26,26
+Previous,Components,Headsets,With production steps,14,26,26
+Previous,Components,Headsets,With production steps,16,54,54
+Previous,Components,Headsets,With production steps,18,27,27
+Previous,Components,Headsets,With production steps,20,26,26
+Previous,Components,Headsets,With production steps,22,13,13
+Previous,Components,Headsets,With production steps,24,12,12
+Previous,Components,Headsets,With production steps,26,12,12
+Previous,Components,Headsets,With production steps,28,13,13
+Previous,Components,Headsets,With production steps,30,12,12
+Previous,Components,Headsets,With production steps,32,7,7
+Previous,Components,Mountain Frames,No production steps,10,650,0
+Previous,Components,Mountain Frames,With production steps,11,116,0
+Previous,Components,Mountain Frames,With production steps,12,16,16
+Previous,Components,Mountain Frames,With production steps,14,10,10
+Previous,Components,Mountain Frames,With production steps,16,78,78
+Previous,Components,Mountain Frames,With production steps,18,15,15
+Previous,Components,Mountain Frames,With production steps,20,15,15
+Previous,Components,Mountain Frames,With production steps,22,11,11
+Previous,Components,Mountain Frames,With production steps,24,8,8
+Previous,Components,Mountain Frames,With production steps,26,9,9
+Previous,Components,Mountain Frames,With production steps,28,11,11
+Previous,Components,Mountain Frames,With production steps,30,3,3
+Previous,Components,Mountain Frames,With production steps,32,6,6
+Previous,Components,Road Frames,No production steps,10,2075,0
+Previous,Components,Road Frames,With production steps,11,26,0
+Previous,Components,Road Frames,With production steps,12,4,4
+Previous,Components,Road Frames,With production steps,14,3,3
+Previous,Components,Road Frames,With production steps,16,22,22
+Previous,Components,Road Frames,With production steps,18,4,4
+Previous,Components,Road Frames,With production steps,20,2,2
+Previous,Components,Road Frames,With production steps,22,3,3
+Previous,Components,Road Frames,With production steps,24,3,3
+Previous,Components,Road Frames,With production steps,26,1,1
+Previous,Components,Road Frames,With production steps,28,2,2
+Previous,Components,Road Frames,With production steps,30,1,1
+Previous,Components,Road Frames,With production steps,32,1,1
+Previous,Components,Wheels,With production steps,11,1102,0
+Previous,Components,Wheels,With production steps,12,140,140
+Previous,Components,Wheels,With production steps,14,150,150
+Previous,Components,Wheels,With production steps,16,261,261
+Previous,Components,Wheels,With production steps,18,158,158
+Previous,Components,Wheels,With production steps,20,140,140
+Previous,Components,Wheels,With production steps,22,82,82
+Previous,Components,Wheels,With production steps,24,72,72
+Previous,Components,Wheels,With production steps,26,76,76
+Previous,Components,Wheels,With production steps,28,76,76
+Previous,Components,Wheels,With production steps,30,62,62
+Previous,Components,Wheels,With production steps,32,46,46
+Previous,Sub-assemblies,Sub-assemblies,No production steps,10,6079,0
+Previous,Sub-assemblies,Sub-assemblies,With production steps,11,551,0
+Previous,Sub-assemblies,Sub-assemblies,With production steps,12,70,70
+Previous,Sub-assemblies,Sub-assemblies,With production steps,14,75,75
+Previous,Sub-assemblies,Sub-assemblies,With production steps,16,95,95
+Previous,Sub-assemblies,Sub-assemblies,With production steps,18,79,79
+Previous,Sub-assemblies,Sub-assemblies,With production steps,20,70,70
+Previous,Sub-assemblies,Sub-assemblies,With production steps,22,41,41
+Previous,Sub-assemblies,Sub-assemblies,With production steps,24,36,36
+Previous,Sub-assemblies,Sub-assemblies,With production steps,26,38,38
+Previous,Sub-assemblies,Sub-assemblies,With production steps,28,38,38
+Previous,Sub-assemblies,Sub-assemblies,With production steps,30,31,31
+Previous,Sub-assemblies,Sub-assemblies,With production steps,32,23,23

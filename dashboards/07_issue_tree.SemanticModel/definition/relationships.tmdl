@@ -1,0 +1,12 @@
+relationship 0993fda1-f257-5064-b1ec-39967d00e832
+	fromColumn: 'Work orders'.subcategory
+	toColumn: Product.subcategory
+
+relationship ec6fb9f3-3084-5b18-a869-0b92edd9a0da
+	fromColumn: Bridge.subcategory
+	toColumn: Product.subcategory
+
+relationship 74cb19ef-0064-53c5-ab3f-973570ec7eaa
+	fromColumn: 'Days taken'.subcategory
+	toColumn: Product.subcategory
+

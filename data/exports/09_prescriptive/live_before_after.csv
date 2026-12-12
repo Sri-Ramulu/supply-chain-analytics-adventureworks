@@ -1,0 +1,5 @@
+product_group,work_orders,late_today,late_with_allowance,avg_allowance,avg_days_earlier,value_late_today,value_late_new,on_time_today_pct,on_time_new_pct
+Bikes,1114.00,573.00,87.00,23.48,12.48,3550655.42,121571.89,48.56,92.19
+Components,2448.00,747.00,115.00,18.18,7.18,2771646.83,94781.68,69.49,95.30
+Sub-assemblies,1088.00,153.00,26.00,13.70,2.70,473727.03,19587.33,85.94,97.61
+All work orders,4650.00,1473.00,228.00,18.40,7.40,6796029.28,235940.90,68.32,95.10

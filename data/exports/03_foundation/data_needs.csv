@@ -1,0 +1,9 @@
+requirement,why,priority,in_source
+Bill of materials,Make or buy: turns one bike into the parts it needs,Must,✅ BillOfMaterials
+Customer orders by product and date,How many: the demand the plan must cover,Must,"✅ SalesOrderHeader, SalesOrderDetail"
+Product hierarchy,All 504 products: category and subcategory of each,Should,"✅ Product, ProductSubcategory, ProductCategory"
+Purchase orders with ordered and rejected units,Buying: what was ordered and what failed inspection,Must,"✅ PurchaseOrderHeader, PurchaseOrderDetail"
+Receipt date of each purchase,Whether buying arrived on time,Should,❌ not recorded
+Stock on hand by location,How many: what is already available,Must,"✅ ProductInventory, Location"
+Vendor lead times and order sizes,By when: how early a bought part must be ordered,Must,"✅ ProductVendor, Vendor"
+"Work orders with start, due and end dates",Share finished by the due date: the North Star and its history,Must,"✅ WorkOrder, WorkOrderRouting"

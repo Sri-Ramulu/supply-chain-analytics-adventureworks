@@ -1,0 +1,39 @@
+product_group,subcategory,route,production_steps,effect,points
+Bikes,Mountain Bikes,Final Assembly,With production steps,Mix,-1.338557
+Bikes,Mountain Bikes,Final Assembly,With production steps,Rate,-0.032088
+Bikes,Road Bikes,Final Assembly,With production steps,Mix,0.755766
+Bikes,Road Bikes,Final Assembly,With production steps,Rate,0.278152
+Bikes,Touring Bikes,Final Assembly,With production steps,Mix,-2.88934
+Bikes,Touring Bikes,Final Assembly,With production steps,Rate,0.0
+Components,Bottom Brackets,Subassembly,With production steps,Mix,0.763049
+Components,Bottom Brackets,Subassembly,With production steps,Rate,-0.026113
+Components,Cranksets,Subassembly,With production steps,Mix,-0.525048
+Components,Cranksets,Subassembly,With production steps,Rate,-0.036567
+Components,Derailleurs,Frame Forming > Subassembly,With production steps,Mix,0.372358
+Components,Derailleurs,Frame Forming > Subassembly,With production steps,Rate,-0.026976
+Components,Derailleurs,Subassembly,With production steps,Mix,0.375539
+Components,Derailleurs,Subassembly,With production steps,Rate,-0.021329
+Components,Forks,Frame Forming > Subassembly,With production steps,Mix,0.529235
+Components,Forks,Frame Forming > Subassembly,With production steps,Rate,0.063788
+Components,Handlebars,Frame Forming > Frame Welding > Subassembly,With production steps,Mix,-0.424443
+Components,Handlebars,Frame Forming > Frame Welding > Subassembly,With production steps,Rate,0.039324
+Components,Headsets,Subassembly,With production steps,Mix,-0.42672
+Components,Headsets,Subassembly,With production steps,Rate,0.072471
+Components,Mountain Frames,Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,With production steps,Mix,-0.051034
+Components,Mountain Frames,Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,With production steps,Rate,0.06177
+Components,Mountain Frames,Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,With production steps,Mix,-0.286893
+Components,Mountain Frames,Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly,With production steps,Rate,-0.001588
+Components,Mountain Frames,No production steps,No production steps,Mix,0.0
+Components,Mountain Frames,No production steps,No production steps,Rate,0.0
+Components,Road Frames,Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,With production steps,Mix,-0.084527
+Components,Road Frames,Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly,With production steps,Rate,0.022735
+Components,Road Frames,No production steps,No production steps,Mix,0.0
+Components,Road Frames,No production steps,No production steps,Rate,0.0
+Components,Touring Frames,No production steps,No production steps,Mix,0.0
+Components,Touring Frames,No production steps,No production steps,Rate,0.0
+Components,Wheels,Subassembly,With production steps,Mix,0.015657
+Components,Wheels,Subassembly,With production steps,Rate,0.218455
+Sub-assemblies,Sub-assemblies,No production steps,No production steps,Mix,0.0
+Sub-assemblies,Sub-assemblies,No production steps,No production steps,Rate,0.0
+Sub-assemblies,Sub-assemblies,Subassembly > Final Assembly,With production steps,Mix,-0.712372
+Sub-assemblies,Sub-assemblies,Subassembly > Final Assembly,With production steps,Rate,0.016781

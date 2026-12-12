@@ -1,0 +1,5 @@
+model,brier_score,auc,predicted_late,actual_late
+The plan: 11 days for every order,0.33557,0.50000,0.00000,11405
+One late share for every order,0.22405,0.50000,10283.93310,11405
+Days taken by route and size,0.15030,0.80956,11515.58059,11405
+Gradient boosting (challenger),0.15926,0.80360,11980.16520,11405

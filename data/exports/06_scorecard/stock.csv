@@ -1,0 +1,5 @@
+product_type,make_or_buy,products,products_in_stock,units_on_hand,value_at_cost
+Finished good,Buy,83,83,27504,532938.56
+Finished good,Make,212,140,50314,18692895.47
+Part,Buy,182,182,228992,0.00
+Sub-assembly,Make,27,27,29164,866845.14

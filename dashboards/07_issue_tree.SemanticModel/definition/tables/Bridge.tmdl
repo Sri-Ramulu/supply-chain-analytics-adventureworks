@@ -1,0 +1,186 @@
+/// data/exports/07_issue_tree/bridge.csv: the change in the on-time rate, in points, split by product, route and effect
+table Bridge
+	lineageTag: 5b2451eb-37ca-5b6e-b7a8-570070305c30
+
+	/// Points of on-time rate, current window against the previous one; mix effect plus rate effect
+	measure 'Change in on-time rate' = SUM ( Bridge[points] )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		lineageTag: 40d272e1-9d31-5901-a80e-702226775e42
+
+	/// Points moved because the share of each product and route in all work orders changed
+	measure 'Mix effect' = CALCULATE ( [Change in on-time rate], Bridge[effect] = "Mix" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		lineageTag: 513737a9-d983-56b7-94c3-a70fd41ff3a3
+
+	/// Points moved because the late rate of a product and route changed
+	measure 'Rate effect' = CALCULATE ( [Change in on-time rate], Bridge[effect] = "Rate" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		lineageTag: 10ec9a90-2836-57d1-9e03-57c0a837d7c5
+
+	measure 'Bikes · change in on-time rate' = CALCULATE ( [Change in on-time rate], Product[product_group] = "Bikes" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: d44f8f27-7259-5664-9235-47ba2bd84d0f
+
+	measure 'Bikes · mix effect' = CALCULATE ( [Mix effect], Product[product_group] = "Bikes" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 79945eeb-db0f-504b-9d22-54d0b762c56e
+
+	measure 'Bikes · rate effect' = CALCULATE ( [Rate effect], Product[product_group] = "Bikes" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 114a90f6-3144-576b-ace4-f4a0778443e6
+
+	measure 'Components · change in on-time rate' = CALCULATE ( [Change in on-time rate], Product[product_group] = "Components" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 5773e7f2-a7c6-5023-b6f9-b6d816626dff
+
+	measure 'Components · mix effect' = CALCULATE ( [Mix effect], Product[product_group] = "Components" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 3a4e11a1-6675-59dc-9e80-51d11fa00f28
+
+	measure 'Components · rate effect' = CALCULATE ( [Rate effect], Product[product_group] = "Components" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: f87e1dd2-c017-5d56-a3f0-5bc5008ed9dd
+
+	measure 'Sub-assemblies · change in on-time rate' = CALCULATE ( [Change in on-time rate], Product[product_group] = "Sub-assemblies" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 9fc6208b-7d5f-5067-80de-364d6ead51ee
+
+	measure 'Sub-assemblies · mix effect' = CALCULATE ( [Mix effect], Product[product_group] = "Sub-assemblies" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: efe3a643-7eab-51f1-ad9b-d9da63acf86d
+
+	measure 'Sub-assemblies · rate effect' = CALCULATE ( [Rate effect], Product[product_group] = "Sub-assemblies" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: 48c85542-57b6-5aef-b724-89476a6c02a9
+
+	measure 'Touring Bikes · change in on-time rate' = CALCULATE ( [Change in on-time rate], Product[subcategory] = "Touring Bikes" )
+		formatString: +0.00 "pts";-0.00 "pts";0.00 "pts"
+		displayFolder: Issue tree nodes
+		lineageTag: aa5d5f11-ed07-518d-bcad-1a25a6043bb0
+
+	measure 'Change, points' = [Change in on-time rate]
+		formatString: +0.00 "pts";−0.00 "pts";0.00 "pts"
+		lineageTag: e23e3131-81fb-5e24-a9ed-e93c7e6583b0
+
+	/// The largest move of any one product, either way: the length of the longest bar
+	measure 'Largest move' = MAXX ( ALL ( Product[subcategory] ), ABS ( [Change in on-time rate] ) )
+		isHidden
+		lineageTag: fa61a844-5d94-58e7-9c80-eedbaf3c09e5
+
+	/// A bar of text blocks for a product that pulled the on-time rate down
+	measure 'Pulled down' = IF ( HASONEVALUE ( Product[subcategory] ) && [Change in on-time rate] < 0, REPT ( "▄", MAX ( 1, ROUND ( 16 * DIVIDE ( ABS ( [Change in on-time rate] ), [Largest move] ), 0 ) ) ) )
+		lineageTag: 4891b559-af04-5e54-9ad6-9a67479fd950
+
+	/// A bar of text blocks for a product that lifted the on-time rate
+	measure 'Lifted' = IF ( HASONEVALUE ( Product[subcategory] ) && [Change in on-time rate] > 0, REPT ( "▄", MAX ( 1, ROUND ( 16 * DIVIDE ( [Change in on-time rate], [Largest move] ), 0 ) ) ) )
+		lineageTag: 57138ad0-a944-5fe6-9598-c46f576e7f4e
+
+	column subcategory
+		dataType: string
+		lineageTag: 7c83781b-cf3b-50fb-be43-c5fc84265171
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = User
+
+	column route
+		dataType: string
+		lineageTag: 1f678d61-4983-519d-ab49-4e91d30df609
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = User
+
+	column production_steps
+		dataType: string
+		lineageTag: 080704cc-4647-52d0-84c6-4182410c9e1e
+		summarizeBy: none
+		sourceColumn: production_steps
+
+		annotation SummarizationSetBy = User
+
+	column effect_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aaff33fb-4731-50a2-a1a0-124cfba2fd93
+		summarizeBy: none
+		sourceColumn: effect_no
+
+		annotation SummarizationSetBy = User
+
+	column effect
+		dataType: string
+		lineageTag: 29f1aeea-9d86-575b-8e86-1f39c78139d2
+		summarizeBy: none
+		sourceColumn: effect
+		sortByColumn: effect_no
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 7bc67298-b552-547c-bb43-a68ff82c9655
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	partition Bridge = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [subcategory = text, route = text, production_steps = text, effect_no = Int64.Type, effect = text, points = number], {
+				        {"Mountain Bikes", "Final Assembly", "With production steps", 1, "Mix", -1.338557},
+				        {"Mountain Bikes", "Final Assembly", "With production steps", 2, "Rate", -0.032088},
+				        {"Road Bikes", "Final Assembly", "With production steps", 1, "Mix", 0.755766},
+				        {"Road Bikes", "Final Assembly", "With production steps", 2, "Rate", 0.278152},
+				        {"Touring Bikes", "Final Assembly", "With production steps", 1, "Mix", -2.88934},
+				        {"Touring Bikes", "Final Assembly", "With production steps", 2, "Rate", 0},
+				        {"Bottom Brackets", "Subassembly", "With production steps", 1, "Mix", 0.763049},
+				        {"Bottom Brackets", "Subassembly", "With production steps", 2, "Rate", -0.026113},
+				        {"Cranksets", "Subassembly", "With production steps", 1, "Mix", -0.525048},
+				        {"Cranksets", "Subassembly", "With production steps", 2, "Rate", -0.036567},
+				        {"Derailleurs", "Frame Forming > Subassembly", "With production steps", 1, "Mix", 0.372358},
+				        {"Derailleurs", "Frame Forming > Subassembly", "With production steps", 2, "Rate", -0.026976},
+				        {"Derailleurs", "Subassembly", "With production steps", 1, "Mix", 0.375539},
+				        {"Derailleurs", "Subassembly", "With production steps", 2, "Rate", -0.021329},
+				        {"Forks", "Frame Forming > Subassembly", "With production steps", 1, "Mix", 0.529235},
+				        {"Forks", "Frame Forming > Subassembly", "With production steps", 2, "Rate", 0.063788},
+				        {"Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 1, "Mix", -0.424443},
+				        {"Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 2, "Rate", 0.039324},
+				        {"Headsets", "Subassembly", "With production steps", 1, "Mix", -0.42672},
+				        {"Headsets", "Subassembly", "With production steps", 2, "Rate", 0.072471},
+				        {"Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 1, "Mix", -0.051034},
+				        {"Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 2, "Rate", 0.06177},
+				        {"Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 1, "Mix", -0.286893},
+				        {"Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 2, "Rate", -0.001588},
+				        {"Mountain Frames", "No production steps", "No production steps", 1, "Mix", 0},
+				        {"Mountain Frames", "No production steps", "No production steps", 2, "Rate", 0},
+				        {"Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 1, "Mix", -0.084527},
+				        {"Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 2, "Rate", 0.022735},
+				        {"Road Frames", "No production steps", "No production steps", 1, "Mix", 0},
+				        {"Road Frames", "No production steps", "No production steps", 2, "Rate", 0},
+				        {"Touring Frames", "No production steps", "No production steps", 1, "Mix", 0},
+				        {"Touring Frames", "No production steps", "No production steps", 2, "Rate", 0},
+				        {"Wheels", "Subassembly", "With production steps", 1, "Mix", 0.015657},
+				        {"Wheels", "Subassembly", "With production steps", 2, "Rate", 0.218455},
+				        {"Sub-assemblies", "No production steps", "No production steps", 1, "Mix", 0},
+				        {"Sub-assemblies", "No production steps", "No production steps", 2, "Rate", 0},
+				        {"Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 1, "Mix", -0.712372},
+				        {"Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 2, "Rate", 0.016781}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

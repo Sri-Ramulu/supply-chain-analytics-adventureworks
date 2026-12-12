@@ -1,0 +1,634 @@
+/// data/exports/07_issue_tree/work_orders.csv: work orders by due month, product and route, for the two windows of Dashboard 1
+table 'Work orders'
+	lineageTag: df210e00-4e6a-50d1-894e-2dac4963dcc1
+
+	/// Work orders due in the months shown
+	measure 'Work orders due' = SUM ( 'Work orders'[work_orders] )
+		formatString: #,0
+		lineageTag: 81e81d1e-d3a8-52f2-8429-00c9e10ce808
+
+	/// Of which finished after their due date
+	measure 'Work orders finished late' = SUM ( 'Work orders'[finished_late] )
+		formatString: #,0
+		lineageTag: a90c289c-1c41-5a5b-9c68-9659684541e6
+
+	/// The North Star: work orders finished on or before their due date
+	measure 'On-time rate' = DIVIDE ( [Work orders due] - [Work orders finished late], [Work orders due] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 51b58379-666c-54a2-9d44-9804d1954971
+
+	/// Work orders finished after their due date, as a share
+	measure 'Share finished late' = DIVIDE ( [Work orders finished late], [Work orders due] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b4b50eb4-0a3c-52c5-b8e5-4565630ba6ce
+
+	/// Work orders that have production steps on record, as a share of all work orders
+	measure 'Share with production steps' = DIVIDE ( CALCULATE ( [Work orders due], 'Work orders'[production_steps] = "With production steps" ), [Work orders due] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c340a75e-3a7e-502e-b4e5-1f4210d55bc6
+
+	/// Last 12 complete months
+	measure 'Work orders due, current' = CALCULATE ( [Work orders due], 'Work orders'[period] = "Current" )
+		formatString: #,0
+		lineageTag: f29f2064-ca38-5103-bb5b-e517bf2a0cb7
+
+	/// The 12 months before
+	measure 'Work orders due, previous' = CALCULATE ( [Work orders due], 'Work orders'[period] = "Previous" )
+		formatString: #,0
+		lineageTag: 65c1d149-26a5-5739-ac0f-7243fba9a751
+
+	/// Last 12 complete months
+	measure 'On-time rate, current' = CALCULATE ( [On-time rate], 'Work orders'[period] = "Current" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e330b341-36a1-5cb2-b077-d62dd706341f
+
+	/// The 12 months before
+	measure 'On-time rate, previous' = CALCULATE ( [On-time rate], 'Work orders'[period] = "Previous" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 695bed1f-acab-518d-8d2d-0a18fab60f87
+
+	measure 'Share with production steps, current' = CALCULATE ( [Share with production steps], 'Work orders'[period] = "Current" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9c2099cc-a3be-50dd-991e-29f7d83c83bb
+
+	measure 'Share with production steps, previous' = CALCULATE ( [Share with production steps], 'Work orders'[period] = "Previous" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 881c005a-e31d-5499-a270-d7803ba1b2b7
+
+	/// Share of work orders with production steps that finish within the days allowed
+	measure 'On-time rate with production steps, current' = CALCULATE ( [On-time rate], 'Work orders'[period] = "Current", 'Work orders'[production_steps] = "With production steps" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 72311b50-646d-5ab5-8779-237030e8ef3a
+
+	/// Due date minus start date, average per work order, current window
+	measure 'Days allowed' = CALCULATE ( DIVIDE ( SUM ( 'Work orders'[days_allowed] ), [Work orders due] ), 'Work orders'[period] = "Current" )
+		formatString: 0.0
+		lineageTag: 0af79893-4d50-5739-b3c0-b333fc8c23ba
+
+	/// End date minus start date, average per work order with production steps, current window
+	measure 'Days taken with production steps' = CALCULATE ( DIVIDE ( SUM ( 'Work orders'[days_taken] ), [Work orders due] ), 'Work orders'[period] = "Current", 'Work orders'[production_steps] = "With production steps" )
+		formatString: 0.0
+		lineageTag: bdfb185d-c3a5-5c47-a1c0-60ea43cb87cc
+
+	/// End date minus start date, average per work order without production steps, current window
+	measure 'Days taken without production steps' = CALCULATE ( DIVIDE ( SUM ( 'Work orders'[days_taken] ), [Work orders due] ), 'Work orders'[period] = "Current", 'Work orders'[production_steps] = "No production steps" )
+		formatString: 0.0
+		lineageTag: 861883a7-0746-5551-9b6b-da5b85d71861
+
+	/// Share finished on time among the work orders due in May–Jul of the last 12 months
+	measure 'On time, May–Jul' = CALCULATE ( [On-time rate], Product[line_no] <= 5, 'Work orders'[period] = "Current", 'Work orders'[month_start] >= DATE ( 2024, 5, 1 ), 'Work orders'[month_start] < DATE ( 2024, 8, 1 ) )
+		formatString: 0%
+		displayFolder: Grid
+		lineageTag: ffc6be12-5c4a-5763-bc6b-2bc96bc44239
+
+	/// Share finished on time among the work orders due in Aug–Oct of the last 12 months
+	measure 'On time, Aug–Oct' = CALCULATE ( [On-time rate], Product[line_no] <= 5, 'Work orders'[period] = "Current", 'Work orders'[month_start] >= DATE ( 2024, 8, 1 ), 'Work orders'[month_start] < DATE ( 2024, 11, 1 ) )
+		formatString: 0%
+		displayFolder: Grid
+		lineageTag: 3ea6e822-293b-5bce-80ce-759c96ac57a2
+
+	/// Share finished on time among the work orders due in Nov–Jan of the last 12 months
+	measure 'On time, Nov–Jan' = CALCULATE ( [On-time rate], Product[line_no] <= 5, 'Work orders'[period] = "Current", 'Work orders'[month_start] >= DATE ( 2024, 11, 1 ), 'Work orders'[month_start] < DATE ( 2025, 2, 1 ) )
+		formatString: 0%
+		displayFolder: Grid
+		lineageTag: f7fc865a-cdb0-5d28-b59a-0370df0b77a0
+
+	/// Share finished on time among the work orders due in Feb–Apr of the last 12 months
+	measure 'On time, Feb–Apr' = CALCULATE ( [On-time rate], Product[line_no] <= 5, 'Work orders'[period] = "Current", 'Work orders'[month_start] >= DATE ( 2025, 2, 1 ), 'Work orders'[month_start] < DATE ( 2025, 5, 1 ) )
+		formatString: 0%
+		displayFolder: Grid
+		lineageTag: 810fb369-ab15-56ee-8435-cfb35acc175d
+
+	/// The on-time rate of the last 12 months for the five product lines of the grid
+	measure 'On time, all 12 months' = CALCULATE ( [On-time rate], Product[line_no] <= 5, 'Work orders'[period] = "Current" )
+		formatString: 0%
+		displayFolder: Grid
+		lineageTag: 2d321131-1ec6-5aa5-ba28-a9355c6f2621
+
+	column period
+		dataType: string
+		lineageTag: c5d179b6-6efd-5dd5-93e1-3797433b229f
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 9c2f39a3-cc66-517c-b133-04c50277bccd
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column subcategory
+		dataType: string
+		lineageTag: 156ee832-000a-5fed-839f-86f237b7edae
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = User
+
+	column route
+		dataType: string
+		lineageTag: 72ee8758-1ccb-5630-9a5f-9dfcd10615dd
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = User
+
+	column production_steps
+		dataType: string
+		lineageTag: ea094999-5806-5072-bd5f-585231c1ac48
+		summarizeBy: none
+		sourceColumn: production_steps
+
+		annotation SummarizationSetBy = User
+
+	column work_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: a1aecd3e-4af4-52fe-bf5b-89873e448d02
+		summarizeBy: none
+		sourceColumn: work_orders
+
+		annotation SummarizationSetBy = User
+
+	column finished_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fd7a7d6-5478-5489-94bf-23ecb420b839
+		summarizeBy: none
+		sourceColumn: finished_late
+
+		annotation SummarizationSetBy = User
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: cc38e84b-a103-512f-ad6c-f8fb32622a2f
+		summarizeBy: none
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = User
+
+	column days_taken
+		dataType: int64
+		formatString: 0
+		lineageTag: 16faa612-276c-5187-9769-13c520d42e6e
+		summarizeBy: none
+		sourceColumn: days_taken
+
+		annotation SummarizationSetBy = User
+
+	column days_allowed
+		dataType: int64
+		formatString: 0
+		lineageTag: b66ba0da-af1d-5923-8d7a-fc5e732cc3c1
+		summarizeBy: none
+		sourceColumn: days_allowed
+
+		annotation SummarizationSetBy = User
+
+	partition 'Work orders' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [period = text, month_start = date, subcategory = text, route = text, production_steps = text, work_orders = Int64.Type, finished_late = Int64.Type, days_late = Int64.Type, days_taken = Int64.Type, days_allowed = Int64.Type], {
+				        {"Current", #date(2024, 5, 1), "Mountain Bikes", "Final Assembly", "With production steps", 104, 57, 423, 1567, 1144},
+				        {"Current", #date(2024, 5, 1), "Road Bikes", "Final Assembly", "With production steps", 202, 115, 831, 3053, 2222},
+				        {"Current", #date(2024, 5, 1), "Bottom Brackets", "Subassembly", "With production steps", 91, 47, 377, 1378, 1001},
+				        {"Current", #date(2024, 5, 1), "Cranksets", "Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Current", #date(2024, 5, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Current", #date(2024, 5, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Current", #date(2024, 5, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 88, 45, 349, 1317, 968},
+				        {"Current", #date(2024, 5, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 120, 63, 485, 1805, 1320},
+				        {"Current", #date(2024, 5, 1), "Headsets", "Subassembly", "With production steps", 33, 18, 138, 501, 363},
+				        {"Current", #date(2024, 5, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 21, 12, 82, 313, 231},
+				        {"Current", #date(2024, 5, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 16, 9, 85, 261, 176},
+				        {"Current", #date(2024, 5, 1), "Mountain Frames", "No production steps", "No production steps", 75, 0, 0, 750, 825},
+				        {"Current", #date(2024, 5, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 10, 5, 39, 149, 110},
+				        {"Current", #date(2024, 5, 1), "Road Frames", "No production steps", "No production steps", 207, 0, 0, 2070, 2277},
+				        {"Current", #date(2024, 5, 1), "Wheels", "Subassembly", "With production steps", 239, 125, 965, 3594, 2629},
+				        {"Current", #date(2024, 5, 1), "Sub-assemblies", "No production steps", "No production steps", 526, 0, 0, 5260, 5786},
+				        {"Current", #date(2024, 5, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 116, 59, 465, 1741, 1276},
+				        {"Current", #date(2024, 6, 1), "Mountain Bikes", "Final Assembly", "With production steps", 134, 79, 797, 2271, 1474},
+				        {"Current", #date(2024, 6, 1), "Road Bikes", "Final Assembly", "With production steps", 185, 107, 1011, 3046, 2035},
+				        {"Current", #date(2024, 6, 1), "Touring Bikes", "Final Assembly", "With production steps", 66, 45, 391, 1117, 726},
+				        {"Current", #date(2024, 6, 1), "Bottom Brackets", "Subassembly", "With production steps", 91, 46, 438, 1439, 1001},
+				        {"Current", #date(2024, 6, 1), "Cranksets", "Subassembly", "With production steps", 67, 35, 351, 1088, 737},
+				        {"Current", #date(2024, 6, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 6, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 6, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 85, 42, 424, 1359, 935},
+				        {"Current", #date(2024, 6, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 157, 84, 844, 2571, 1727},
+				        {"Current", #date(2024, 6, 1), "Headsets", "Subassembly", "With production steps", 64, 32, 336, 1040, 704},
+				        {"Current", #date(2024, 6, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 23, 13, 91, 344, 253},
+				        {"Current", #date(2024, 6, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 24, 15, 163, 427, 264},
+				        {"Current", #date(2024, 6, 1), "Mountain Frames", "No production steps", "No production steps", 106, 0, 0, 1060, 1166},
+				        {"Current", #date(2024, 6, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 13, 8, 62, 205, 143},
+				        {"Current", #date(2024, 6, 1), "Road Frames", "No production steps", "No production steps", 179, 0, 0, 1790, 1969},
+				        {"Current", #date(2024, 6, 1), "Touring Frames", "No production steps", "No production steps", 76, 0, 0, 760, 836},
+				        {"Current", #date(2024, 6, 1), "Wheels", "Subassembly", "With production steps", 283, 145, 1525, 4638, 3113},
+				        {"Current", #date(2024, 6, 1), "Sub-assemblies", "No production steps", "No production steps", 526, 0, 0, 5260, 5786},
+				        {"Current", #date(2024, 6, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 159, 82, 864, 2613, 1749},
+				        {"Current", #date(2024, 7, 1), "Mountain Bikes", "Final Assembly", "With production steps", 162, 94, 800, 2582, 1782},
+				        {"Current", #date(2024, 7, 1), "Road Bikes", "Final Assembly", "With production steps", 198, 115, 905, 3083, 2178},
+				        {"Current", #date(2024, 7, 1), "Touring Bikes", "Final Assembly", "With production steps", 102, 62, 460, 1582, 1122},
+				        {"Current", #date(2024, 7, 1), "Bottom Brackets", "Subassembly", "With production steps", 92, 49, 429, 1441, 1012},
+				        {"Current", #date(2024, 7, 1), "Cranksets", "Subassembly", "With production steps", 90, 48, 406, 1396, 990},
+				        {"Current", #date(2024, 7, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 17, 151, 503, 352},
+				        {"Current", #date(2024, 7, 1), "Derailleurs", "Subassembly", "With production steps", 32, 17, 151, 503, 352},
+				        {"Current", #date(2024, 7, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 92, 47, 429, 1441, 1012},
+				        {"Current", #date(2024, 7, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 192, 106, 900, 3012, 2112},
+				        {"Current", #date(2024, 7, 1), "Headsets", "Subassembly", "With production steps", 87, 45, 391, 1348, 957},
+				        {"Current", #date(2024, 7, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 20, 11, 75, 295, 220},
+				        {"Current", #date(2024, 7, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 30, 18, 118, 448, 330},
+				        {"Current", #date(2024, 7, 1), "Mountain Frames", "No production steps", "No production steps", 131, 0, 0, 1310, 1441},
+				        {"Current", #date(2024, 7, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 12, 7, 39, 171, 132},
+				        {"Current", #date(2024, 7, 1), "Road Frames", "No production steps", "No production steps", 188, 0, 0, 1880, 2068},
+				        {"Current", #date(2024, 7, 1), "Touring Frames", "No production steps", "No production steps", 111, 0, 0, 1110, 1221},
+				        {"Current", #date(2024, 7, 1), "Wheels", "Subassembly", "With production steps", 334, 180, 1620, 5294, 3674},
+				        {"Current", #date(2024, 7, 1), "Sub-assemblies", "No production steps", "No production steps", 557, 0, 0, 5570, 6127},
+				        {"Current", #date(2024, 7, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 196, 106, 924, 3080, 2156},
+				        {"Current", #date(2024, 8, 1), "Mountain Bikes", "Final Assembly", "With production steps", 164, 94, 728, 2532, 1804},
+				        {"Current", #date(2024, 8, 1), "Road Bikes", "Final Assembly", "With production steps", 226, 122, 924, 3410, 2486},
+				        {"Current", #date(2024, 8, 1), "Touring Bikes", "Final Assembly", "With production steps", 117, 74, 558, 1845, 1287},
+				        {"Current", #date(2024, 8, 1), "Bottom Brackets", "Subassembly", "With production steps", 95, 50, 394, 1439, 1045},
+				        {"Current", #date(2024, 8, 1), "Cranksets", "Subassembly", "With production steps", 92, 48, 362, 1374, 1012},
+				        {"Current", #date(2024, 8, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 17, 133, 485, 352},
+				        {"Current", #date(2024, 8, 1), "Derailleurs", "Subassembly", "With production steps", 32, 17, 133, 485, 352},
+				        {"Current", #date(2024, 8, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 93, 48, 384, 1407, 1023},
+				        {"Current", #date(2024, 8, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 201, 108, 848, 3059, 2211},
+				        {"Current", #date(2024, 8, 1), "Headsets", "Subassembly", "With production steps", 89, 45, 347, 1326, 979},
+				        {"Current", #date(2024, 8, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 24, 14, 90, 354, 264},
+				        {"Current", #date(2024, 8, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 27, 16, 122, 419, 297},
+				        {"Current", #date(2024, 8, 1), "Mountain Frames", "No production steps", "No production steps", 130, 0, 0, 1300, 1430},
+				        {"Current", #date(2024, 8, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 11, 7, 45, 166, 121},
+				        {"Current", #date(2024, 8, 1), "Road Frames", "No production steps", "No production steps", 210, 0, 0, 2100, 2310},
+				        {"Current", #date(2024, 8, 1), "Touring Frames", "No production steps", "No production steps", 128, 0, 0, 1280, 1408},
+				        {"Current", #date(2024, 8, 1), "Wheels", "Subassembly", "With production steps", 353, 183, 1451, 5334, 3883},
+				        {"Current", #date(2024, 8, 1), "Sub-assemblies", "No production steps", "No production steps", 558, 0, 0, 5580, 6138},
+				        {"Current", #date(2024, 8, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 204, 106, 834, 3078, 2244},
+				        {"Current", #date(2024, 9, 1), "Mountain Bikes", "Final Assembly", "With production steps", 184, 96, 862, 2886, 2024},
+				        {"Current", #date(2024, 9, 1), "Road Bikes", "Final Assembly", "With production steps", 225, 118, 1082, 3557, 2475},
+				        {"Current", #date(2024, 9, 1), "Touring Bikes", "Final Assembly", "With production steps", 134, 76, 678, 2152, 1474},
+				        {"Current", #date(2024, 9, 1), "Bottom Brackets", "Subassembly", "With production steps", 92, 47, 439, 1451, 1012},
+				        {"Current", #date(2024, 9, 1), "Cranksets", "Subassembly", "With production steps", 87, 45, 421, 1378, 957},
+				        {"Current", #date(2024, 9, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 9, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 9, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 89, 44, 416, 1395, 979},
+				        {"Current", #date(2024, 9, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 193, 98, 920, 3043, 2123},
+				        {"Current", #date(2024, 9, 1), "Headsets", "Subassembly", "With production steps", 85, 43, 411, 1346, 935},
+				        {"Current", #date(2024, 9, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 19, 10, 50, 259, 209},
+				        {"Current", #date(2024, 9, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 39, 23, 205, 634, 429},
+				        {"Current", #date(2024, 9, 1), "Mountain Frames", "No production steps", "No production steps", 141, 0, 0, 1410, 1551},
+				        {"Current", #date(2024, 9, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 13, 8, 66, 209, 143},
+				        {"Current", #date(2024, 9, 1), "Road Frames", "No production steps", "No production steps", 208, 0, 0, 2080, 2288},
+				        {"Current", #date(2024, 9, 1), "Touring Frames", "No production steps", "No production steps", 134, 0, 0, 1340, 1474},
+				        {"Current", #date(2024, 9, 1), "Wheels", "Subassembly", "With production steps", 342, 168, 1596, 5358, 3762},
+				        {"Current", #date(2024, 9, 1), "Sub-assemblies", "No production steps", "No production steps", 540, 0, 0, 5400, 5940},
+				        {"Current", #date(2024, 9, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 205, 101, 969, 3224, 2255},
+				        {"Current", #date(2024, 10, 1), "Mountain Bikes", "Final Assembly", "With production steps", 177, 95, 735, 2682, 1947},
+				        {"Current", #date(2024, 10, 1), "Road Bikes", "Final Assembly", "With production steps", 230, 124, 842, 3372, 2530},
+				        {"Current", #date(2024, 10, 1), "Touring Bikes", "Final Assembly", "With production steps", 143, 85, 689, 2262, 1573},
+				        {"Current", #date(2024, 10, 1), "Bottom Brackets", "Subassembly", "With production steps", 95, 50, 394, 1439, 1045},
+				        {"Current", #date(2024, 10, 1), "Cranksets", "Subassembly", "With production steps", 94, 49, 391, 1425, 1034},
+				        {"Current", #date(2024, 10, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 17, 133, 485, 352},
+				        {"Current", #date(2024, 10, 1), "Derailleurs", "Subassembly", "With production steps", 32, 17, 133, 485, 352},
+				        {"Current", #date(2024, 10, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 93, 48, 384, 1407, 1023},
+				        {"Current", #date(2024, 10, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 204, 107, 843, 3087, 2244},
+				        {"Current", #date(2024, 10, 1), "Headsets", "Subassembly", "With production steps", 92, 47, 381, 1393, 1012},
+				        {"Current", #date(2024, 10, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 24, 16, 118, 382, 264},
+				        {"Current", #date(2024, 10, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 32, 18, 114, 466, 352},
+				        {"Current", #date(2024, 10, 1), "Mountain Frames", "No production steps", "No production steps", 136, 0, 0, 1360, 1496},
+				        {"Current", #date(2024, 10, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 11, 7, 49, 170, 121},
+				        {"Current", #date(2024, 10, 1), "Road Frames", "No production steps", "No production steps", 207, 0, 0, 2070, 2277},
+				        {"Current", #date(2024, 10, 1), "Touring Frames", "No production steps", "No production steps", 145, 0, 0, 1450, 1595},
+				        {"Current", #date(2024, 10, 1), "Wheels", "Subassembly", "With production steps", 355, 179, 1423, 5328, 3905},
+				        {"Current", #date(2024, 10, 1), "Sub-assemblies", "No production steps", "No production steps", 558, 0, 0, 5580, 6138},
+				        {"Current", #date(2024, 10, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 214, 109, 869, 3223, 2354},
+				        {"Current", #date(2024, 11, 1), "Mountain Bikes", "Final Assembly", "With production steps", 225, 123, 1091, 3566, 2475},
+				        {"Current", #date(2024, 11, 1), "Road Bikes", "Final Assembly", "With production steps", 276, 148, 1402, 4438, 3036},
+				        {"Current", #date(2024, 11, 1), "Touring Bikes", "Final Assembly", "With production steps", 200, 105, 865, 3065, 2200},
+				        {"Current", #date(2024, 11, 1), "Bottom Brackets", "Subassembly", "With production steps", 92, 47, 439, 1451, 1012},
+				        {"Current", #date(2024, 11, 1), "Cranksets", "Subassembly", "With production steps", 91, 46, 420, 1421, 1001},
+				        {"Current", #date(2024, 11, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 11, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 148, 489, 341},
+				        {"Current", #date(2024, 11, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 90, 45, 429, 1419, 990},
+				        {"Current", #date(2024, 11, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 207, 108, 1010, 3287, 2277},
+				        {"Current", #date(2024, 11, 1), "Headsets", "Subassembly", "With production steps", 89, 44, 410, 1389, 979},
+				        {"Current", #date(2024, 11, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 30, 17, 155, 485, 330},
+				        {"Current", #date(2024, 11, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 39, 22, 166, 595, 429},
+				        {"Current", #date(2024, 11, 1), "Mountain Frames", "No production steps", "No production steps", 171, 0, 0, 1710, 1881},
+				        {"Current", #date(2024, 11, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 13, 7, 53, 196, 143},
+				        {"Current", #date(2024, 11, 1), "Road Frames", "No production steps", "No production steps", 240, 0, 0, 2400, 2640},
+				        {"Current", #date(2024, 11, 1), "Touring Frames", "No production steps", "No production steps", 196, 0, 0, 1960, 2156},
+				        {"Current", #date(2024, 11, 1), "Wheels", "Subassembly", "With production steps", 352, 178, 1702, 5574, 3872},
+				        {"Current", #date(2024, 11, 1), "Sub-assemblies", "No production steps", "No production steps", 540, 0, 0, 5400, 5940},
+				        {"Current", #date(2024, 11, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 225, 113, 1075, 3550, 2475},
+				        {"Current", #date(2024, 12, 1), "Mountain Bikes", "Final Assembly", "With production steps", 222, 119, 1053, 3495, 2442},
+				        {"Current", #date(2024, 12, 1), "Road Bikes", "Final Assembly", "With production steps", 267, 148, 1212, 4149, 2937},
+				        {"Current", #date(2024, 12, 1), "Touring Bikes", "Final Assembly", "With production steps", 184, 96, 808, 2832, 2024},
+				        {"Current", #date(2024, 12, 1), "Bottom Brackets", "Subassembly", "With production steps", 94, 49, 443, 1477, 1034},
+				        {"Current", #date(2024, 12, 1), "Cranksets", "Subassembly", "With production steps", 94, 49, 439, 1473, 1034},
+				        {"Current", #date(2024, 12, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 17, 151, 503, 352},
+				        {"Current", #date(2024, 12, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Current", #date(2024, 12, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 93, 48, 438, 1461, 1023},
+				        {"Current", #date(2024, 12, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 207, 106, 946, 3223, 2277},
+				        {"Current", #date(2024, 12, 1), "Headsets", "Subassembly", "With production steps", 92, 47, 429, 1441, 1012},
+				        {"Current", #date(2024, 12, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 28, 15, 137, 445, 308},
+				        {"Current", #date(2024, 12, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 33, 15, 115, 478, 363},
+				        {"Current", #date(2024, 12, 1), "Mountain Frames", "No production steps", "No production steps", 172, 0, 0, 1720, 1892},
+				        {"Current", #date(2024, 12, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 19, 11, 75, 284, 209},
+				        {"Current", #date(2024, 12, 1), "Road Frames", "No production steps", "No production steps", 223, 0, 0, 2230, 2453},
+				        {"Current", #date(2024, 12, 1), "Touring Frames", "No production steps", "No production steps", 178, 0, 0, 1780, 1958},
+				        {"Current", #date(2024, 12, 1), "Wheels", "Subassembly", "With production steps", 360, 186, 1706, 5666, 3960},
+				        {"Current", #date(2024, 12, 1), "Sub-assemblies", "No production steps", "No production steps", 558, 0, 0, 5580, 6138},
+				        {"Current", #date(2024, 12, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 224, 115, 1049, 3513, 2464},
+				        {"Current", #date(2025, 1, 1), "Mountain Bikes", "Final Assembly", "With production steps", 213, 123, 1027, 3370, 2343},
+				        {"Current", #date(2025, 1, 1), "Road Bikes", "Final Assembly", "With production steps", 277, 161, 1233, 4280, 3047},
+				        {"Current", #date(2025, 1, 1), "Touring Bikes", "Final Assembly", "With production steps", 178, 103, 767, 2725, 1958},
+				        {"Current", #date(2025, 1, 1), "Bottom Brackets", "Subassembly", "With production steps", 94, 49, 389, 1423, 1034},
+				        {"Current", #date(2025, 1, 1), "Cranksets", "Subassembly", "With production steps", 95, 50, 394, 1439, 1045},
+				        {"Current", #date(2025, 1, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 17, 133, 485, 352},
+				        {"Current", #date(2025, 1, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Current", #date(2025, 1, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 93, 48, 384, 1407, 1023},
+				        {"Current", #date(2025, 1, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 208, 111, 901, 3189, 2288},
+				        {"Current", #date(2025, 1, 1), "Headsets", "Subassembly", "With production steps", 93, 48, 384, 1407, 1023},
+				        {"Current", #date(2025, 1, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 26, 14, 104, 390, 286},
+				        {"Current", #date(2025, 1, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 42, 25, 217, 679, 462},
+				        {"Current", #date(2025, 1, 1), "Mountain Frames", "No production steps", "No production steps", 156, 0, 0, 1560, 1716},
+				        {"Current", #date(2025, 1, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 15, 11, 97, 262, 165},
+				        {"Current", #date(2025, 1, 1), "Road Frames", "No production steps", "No production steps", 240, 0, 0, 2400, 2640},
+				        {"Current", #date(2025, 1, 1), "Touring Frames", "No production steps", "No production steps", 175, 0, 0, 1750, 1925},
+				        {"Current", #date(2025, 1, 1), "Wheels", "Subassembly", "With production steps", 364, 188, 1528, 5532, 4004},
+				        {"Current", #date(2025, 1, 1), "Sub-assemblies", "No production steps", "No production steps", 558, 0, 0, 5580, 6138},
+				        {"Current", #date(2025, 1, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 225, 118, 950, 3425, 2475},
+				        {"Current", #date(2025, 2, 1), "Mountain Bikes", "Final Assembly", "With production steps", 201, 123, 1127, 3338, 2211},
+				        {"Current", #date(2025, 2, 1), "Road Bikes", "Final Assembly", "With production steps", 231, 130, 1120, 3661, 2541},
+				        {"Current", #date(2025, 2, 1), "Touring Bikes", "Final Assembly", "With production steps", 180, 111, 1051, 3031, 1980},
+				        {"Current", #date(2025, 2, 1), "Bottom Brackets", "Subassembly", "With production steps", 85, 46, 434, 1369, 935},
+				        {"Current", #date(2025, 2, 1), "Cranksets", "Subassembly", "With production steps", 85, 47, 439, 1374, 935},
+				        {"Current", #date(2025, 2, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 29, 16, 148, 467, 319},
+				        {"Current", #date(2025, 2, 1), "Derailleurs", "Subassembly", "With production steps", 28, 15, 143, 451, 308},
+				        {"Current", #date(2025, 2, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 84, 45, 429, 1353, 924},
+				        {"Current", #date(2025, 2, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 185, 104, 976, 3011, 2035},
+				        {"Current", #date(2025, 2, 1), "Headsets", "Subassembly", "With production steps", 83, 45, 429, 1342, 913},
+				        {"Current", #date(2025, 2, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 24, 15, 141, 405, 264},
+				        {"Current", #date(2025, 2, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 35, 24, 200, 585, 385},
+				        {"Current", #date(2025, 2, 1), "Mountain Frames", "No production steps", "No production steps", 153, 0, 0, 1530, 1683},
+				        {"Current", #date(2025, 2, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 15, 9, 87, 252, 165},
+				        {"Current", #date(2025, 2, 1), "Road Frames", "No production steps", "No production steps", 199, 0, 0, 1990, 2189},
+				        {"Current", #date(2025, 2, 1), "Touring Frames", "No production steps", "No production steps", 172, 0, 0, 1720, 1892},
+				        {"Current", #date(2025, 2, 1), "Wheels", "Subassembly", "With production steps", 318, 176, 1668, 5166, 3498},
+				        {"Current", #date(2025, 2, 1), "Sub-assemblies", "No production steps", "No production steps", 504, 0, 0, 5040, 5544},
+				        {"Current", #date(2025, 2, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 202, 112, 1078, 3300, 2222},
+				        {"Current", #date(2025, 3, 1), "Mountain Bikes", "Final Assembly", "With production steps", 226, 112, 872, 3358, 2486},
+				        {"Current", #date(2025, 3, 1), "Road Bikes", "Final Assembly", "With production steps", 271, 126, 1044, 4025, 2981},
+				        {"Current", #date(2025, 3, 1), "Touring Bikes", "Final Assembly", "With production steps", 205, 105, 773, 3028, 2255},
+				        {"Current", #date(2025, 3, 1), "Bottom Brackets", "Subassembly", "With production steps", 95, 47, 385, 1430, 1045},
+				        {"Current", #date(2025, 3, 1), "Cranksets", "Subassembly", "With production steps", 95, 47, 385, 1430, 1045},
+				        {"Current", #date(2025, 3, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 32, 16, 130, 482, 352},
+				        {"Current", #date(2025, 3, 1), "Derailleurs", "Subassembly", "With production steps", 32, 16, 130, 482, 352},
+				        {"Current", #date(2025, 3, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 93, 45, 375, 1398, 1023},
+				        {"Current", #date(2025, 3, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 207, 103, 835, 3112, 2277},
+				        {"Current", #date(2025, 3, 1), "Headsets", "Subassembly", "With production steps", 93, 45, 375, 1398, 1023},
+				        {"Current", #date(2025, 3, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 30, 15, 117, 447, 330},
+				        {"Current", #date(2025, 3, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 42, 23, 185, 647, 462},
+				        {"Current", #date(2025, 3, 1), "Mountain Frames", "No production steps", "No production steps", 169, 0, 0, 1690, 1859},
+				        {"Current", #date(2025, 3, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 15, 7, 61, 226, 165},
+				        {"Current", #date(2025, 3, 1), "Road Frames", "No production steps", "No production steps", 239, 0, 0, 2390, 2629},
+				        {"Current", #date(2025, 3, 1), "Touring Frames", "No production steps", "No production steps", 202, 0, 0, 2020, 2222},
+				        {"Current", #date(2025, 3, 1), "Wheels", "Subassembly", "With production steps", 354, 168, 1372, 5266, 3894},
+				        {"Current", #date(2025, 3, 1), "Sub-assemblies", "No production steps", "No production steps", 558, 0, 0, 5580, 6138},
+				        {"Current", #date(2025, 3, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 225, 108, 862, 3337, 2475},
+				        {"Current", #date(2025, 4, 1), "Mountain Bikes", "Final Assembly", "With production steps", 260, 141, 1263, 4123, 2860},
+				        {"Current", #date(2025, 4, 1), "Road Bikes", "Final Assembly", "With production steps", 312, 171, 1501, 4933, 3432},
+				        {"Current", #date(2025, 4, 1), "Touring Bikes", "Final Assembly", "With production steps", 212, 120, 1014, 3346, 2332},
+				        {"Current", #date(2025, 4, 1), "Bottom Brackets", "Subassembly", "With production steps", 92, 50, 448, 1460, 1012},
+				        {"Current", #date(2025, 4, 1), "Cranksets", "Subassembly", "With production steps", 91, 50, 448, 1449, 1001},
+				        {"Current", #date(2025, 4, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 17, 151, 492, 341},
+				        {"Current", #date(2025, 4, 1), "Derailleurs", "Subassembly", "With production steps", 31, 17, 151, 492, 341},
+				        {"Current", #date(2025, 4, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 90, 48, 438, 1428, 990},
+				        {"Current", #date(2025, 4, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 204, 113, 1001, 3245, 2244},
+				        {"Current", #date(2025, 4, 1), "Headsets", "Subassembly", "With production steps", 89, 48, 438, 1417, 979},
+				        {"Current", #date(2025, 4, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 29, 19, 171, 490, 319},
+				        {"Current", #date(2025, 4, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 48, 24, 204, 732, 528},
+				        {"Current", #date(2025, 4, 1), "Mountain Frames", "No production steps", "No production steps", 198, 0, 0, 1980, 2178},
+				        {"Current", #date(2025, 4, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 22, 12, 104, 346, 242},
+				        {"Current", #date(2025, 4, 1), "Road Frames", "No production steps", "No production steps", 258, 0, 0, 2580, 2838},
+				        {"Current", #date(2025, 4, 1), "Touring Frames", "No production steps", "No production steps", 206, 0, 0, 2060, 2266},
+				        {"Current", #date(2025, 4, 1), "Wheels", "Subassembly", "With production steps", 346, 186, 1666, 5472, 3806},
+				        {"Current", #date(2025, 4, 1), "Sub-assemblies", "No production steps", "No production steps", 540, 0, 0, 5400, 5940},
+				        {"Current", #date(2025, 4, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 217, 118, 1068, 3455, 2387},
+				        {"Previous", #date(2023, 5, 1), "Mountain Bikes", "Final Assembly", "With production steps", 49, 26, 204, 743, 539},
+				        {"Previous", #date(2023, 5, 1), "Road Bikes", "Final Assembly", "With production steps", 130, 74, 514, 1944, 1430},
+				        {"Previous", #date(2023, 5, 1), "Bottom Brackets", "Subassembly", "With production steps", 52, 27, 219, 791, 572},
+				        {"Previous", #date(2023, 5, 1), "Cranksets", "Subassembly", "With production steps", 51, 26, 214, 775, 561},
+				        {"Previous", #date(2023, 5, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 5, 1), "Derailleurs", "Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 5, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 52, 27, 219, 791, 572},
+				        {"Previous", #date(2023, 5, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 77, 38, 298, 1145, 847},
+				        {"Previous", #date(2023, 5, 1), "Headsets", "Subassembly", "With production steps", 51, 26, 214, 775, 561},
+				        {"Previous", #date(2023, 5, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 6, 3, 21, 87, 66},
+				        {"Previous", #date(2023, 5, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 6, 4, 32, 98, 66},
+				        {"Previous", #date(2023, 5, 1), "Mountain Frames", "No production steps", "No production steps", 45, 0, 0, 450, 495},
+				        {"Previous", #date(2023, 5, 1), "Road Frames", "No production steps", "No production steps", 141, 0, 0, 1410, 1551},
+				        {"Previous", #date(2023, 5, 1), "Wheels", "Subassembly", "With production steps", 154, 76, 596, 2290, 1694},
+				        {"Previous", #date(2023, 5, 1), "Sub-assemblies", "No production steps", "No production steps", 511, 0, 0, 5110, 5621},
+				        {"Previous", #date(2023, 5, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 77, 38, 298, 1145, 847},
+				        {"Previous", #date(2023, 6, 1), "Mountain Bikes", "Final Assembly", "With production steps", 59, 40, 326, 975, 649},
+				        {"Previous", #date(2023, 6, 1), "Road Bikes", "Final Assembly", "With production steps", 164, 104, 892, 2696, 1804},
+				        {"Previous", #date(2023, 6, 1), "Bottom Brackets", "Subassembly", "With production steps", 65, 36, 344, 1059, 715},
+				        {"Previous", #date(2023, 6, 1), "Cranksets", "Subassembly", "With production steps", 37, 19, 161, 568, 407},
+				        {"Previous", #date(2023, 6, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 6, 1), "Derailleurs", "Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 6, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 59, 32, 276, 925, 649},
+				        {"Previous", #date(2023, 6, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 90, 51, 423, 1413, 990},
+				        {"Previous", #date(2023, 6, 1), "Headsets", "Subassembly", "With production steps", 40, 22, 176, 616, 440},
+				        {"Previous", #date(2023, 6, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 13, 9, 53, 196, 143},
+				        {"Previous", #date(2023, 6, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 8, 4, 28, 116, 88},
+				        {"Previous", #date(2023, 6, 1), "Mountain Frames", "No production steps", "No production steps", 47, 0, 0, 470, 517},
+				        {"Previous", #date(2023, 6, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 4, 2, 10, 54, 44},
+				        {"Previous", #date(2023, 6, 1), "Road Frames", "No production steps", "No production steps", 178, 0, 0, 1780, 1958},
+				        {"Previous", #date(2023, 6, 1), "Wheels", "Subassembly", "With production steps", 179, 101, 841, 2810, 1969},
+				        {"Previous", #date(2023, 6, 1), "Sub-assemblies", "No production steps", "No production steps", 495, 0, 0, 4950, 5445},
+				        {"Previous", #date(2023, 6, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 85, 46, 398, 1333, 935},
+				        {"Previous", #date(2023, 7, 1), "Mountain Bikes", "Final Assembly", "With production steps", 58, 31, 283, 921, 638},
+				        {"Previous", #date(2023, 7, 1), "Road Bikes", "Final Assembly", "With production steps", 176, 100, 876, 2812, 1936},
+				        {"Previous", #date(2023, 7, 1), "Bottom Brackets", "Subassembly", "With production steps", 83, 42, 388, 1301, 913},
+				        {"Previous", #date(2023, 7, 1), "Cranksets", "Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 7, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 7, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 7, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 66, 35, 319, 1045, 726},
+				        {"Previous", #date(2023, 7, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 97, 52, 466, 1533, 1067},
+				        {"Previous", #date(2023, 7, 1), "Headsets", "Subassembly", "With production steps", 34, 19, 161, 535, 374},
+				        {"Previous", #date(2023, 7, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 8, 6, 24, 112, 88},
+				        {"Previous", #date(2023, 7, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 8, 5, 59, 147, 88},
+				        {"Previous", #date(2023, 7, 1), "Mountain Frames", "No production steps", "No production steps", 51, 0, 0, 510, 561},
+				        {"Previous", #date(2023, 7, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 7, 6, 32, 109, 77},
+				        {"Previous", #date(2023, 7, 1), "Road Frames", "No production steps", "No production steps", 187, 0, 0, 1870, 2057},
+				        {"Previous", #date(2023, 7, 1), "Wheels", "Subassembly", "With production steps", 193, 103, 927, 3050, 2123},
+				        {"Previous", #date(2023, 7, 1), "Sub-assemblies", "No production steps", "No production steps", 511, 0, 0, 5110, 5621},
+				        {"Previous", #date(2023, 7, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 92, 47, 441, 1453, 1012},
+				        {"Previous", #date(2023, 8, 1), "Mountain Bikes", "Final Assembly", "With production steps", 55, 29, 251, 856, 605},
+				        {"Previous", #date(2023, 8, 1), "Road Bikes", "Final Assembly", "With production steps", 190, 103, 753, 2843, 2090},
+				        {"Previous", #date(2023, 8, 1), "Bottom Brackets", "Subassembly", "With production steps", 82, 39, 325, 1227, 902},
+				        {"Previous", #date(2023, 8, 1), "Cranksets", "Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 8, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 8, 1), "Derailleurs", "Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 8, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 69, 36, 286, 1045, 759},
+				        {"Previous", #date(2023, 8, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 98, 51, 409, 1487, 1078},
+				        {"Previous", #date(2023, 8, 1), "Headsets", "Subassembly", "With production steps", 34, 18, 140, 514, 374},
+				        {"Previous", #date(2023, 8, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 10, 8, 58, 168, 110},
+				        {"Previous", #date(2023, 8, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 10, 4, 30, 140, 110},
+				        {"Previous", #date(2023, 8, 1), "Mountain Frames", "No production steps", "No production steps", 44, 0, 0, 440, 484},
+				        {"Previous", #date(2023, 8, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 7, 4, 20, 97, 77},
+				        {"Previous", #date(2023, 8, 1), "Road Frames", "No production steps", "No production steps", 201, 0, 0, 2010, 2211},
+				        {"Previous", #date(2023, 8, 1), "Wheels", "Subassembly", "With production steps", 195, 101, 813, 2958, 2145},
+				        {"Previous", #date(2023, 8, 1), "Sub-assemblies", "No production steps", "No production steps", 512, 0, 0, 5120, 5632},
+				        {"Previous", #date(2023, 8, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 93, 46, 384, 1407, 1023},
+				        {"Previous", #date(2023, 9, 1), "Mountain Bikes", "Final Assembly", "With production steps", 53, 31, 231, 814, 583},
+				        {"Previous", #date(2023, 9, 1), "Road Bikes", "Final Assembly", "With production steps", 150, 84, 722, 2372, 1650},
+				        {"Previous", #date(2023, 9, 1), "Bottom Brackets", "Subassembly", "With production steps", 79, 41, 385, 1254, 869},
+				        {"Previous", #date(2023, 9, 1), "Cranksets", "Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 9, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 9, 1), "Derailleurs", "Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 9, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 67, 35, 303, 1040, 737},
+				        {"Previous", #date(2023, 9, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 94, 51, 451, 1485, 1034},
+				        {"Previous", #date(2023, 9, 1), "Headsets", "Subassembly", "With production steps", 33, 19, 161, 524, 363},
+				        {"Previous", #date(2023, 9, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 10, 7, 47, 157, 110},
+				        {"Previous", #date(2023, 9, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 11, 8, 64, 185, 121},
+				        {"Previous", #date(2023, 9, 1), "Mountain Frames", "No production steps", "No production steps", 40, 0, 0, 400, 440},
+				        {"Previous", #date(2023, 9, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 4, 2, 10, 54, 44},
+				        {"Previous", #date(2023, 9, 1), "Road Frames", "No production steps", "No production steps", 161, 0, 0, 1610, 1771},
+				        {"Previous", #date(2023, 9, 1), "Wheels", "Subassembly", "With production steps", 187, 101, 897, 2954, 2057},
+				        {"Previous", #date(2023, 9, 1), "Sub-assemblies", "No production steps", "No production steps", 497, 0, 0, 4970, 5467},
+				        {"Previous", #date(2023, 9, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 90, 47, 431, 1421, 990},
+				        {"Previous", #date(2023, 10, 1), "Mountain Bikes", "Final Assembly", "With production steps", 60, 29, 215, 875, 660},
+				        {"Previous", #date(2023, 10, 1), "Road Bikes", "Final Assembly", "With production steps", 152, 88, 578, 2250, 1672},
+				        {"Previous", #date(2023, 10, 1), "Bottom Brackets", "Subassembly", "With production steps", 82, 42, 348, 1250, 902},
+				        {"Previous", #date(2023, 10, 1), "Cranksets", "Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 10, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 10, 1), "Derailleurs", "Subassembly", "With production steps", 31, 15, 125, 466, 341},
+				        {"Previous", #date(2023, 10, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 74, 40, 296, 1110, 814},
+				        {"Previous", #date(2023, 10, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 102, 56, 426, 1548, 1122},
+				        {"Previous", #date(2023, 10, 1), "Headsets", "Subassembly", "With production steps", 34, 18, 140, 514, 374},
+				        {"Previous", #date(2023, 10, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 12, 8, 44, 176, 132},
+				        {"Previous", #date(2023, 10, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 11, 6, 56, 177, 121},
+				        {"Previous", #date(2023, 10, 1), "Mountain Frames", "No production steps", "No production steps", 45, 0, 0, 450, 495},
+				        {"Previous", #date(2023, 10, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 5, 3, 19, 74, 55},
+				        {"Previous", #date(2023, 10, 1), "Road Frames", "No production steps", "No production steps", 162, 0, 0, 1620, 1782},
+				        {"Previous", #date(2023, 10, 1), "Wheels", "Subassembly", "With production steps", 203, 111, 847, 3080, 2233},
+				        {"Previous", #date(2023, 10, 1), "Sub-assemblies", "No production steps", "No production steps", 513, 0, 0, 5130, 5643},
+				        {"Previous", #date(2023, 10, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 98, 52, 406, 1484, 1078},
+				        {"Previous", #date(2023, 11, 1), "Mountain Bikes", "Final Assembly", "With production steps", 74, 42, 372, 1186, 814},
+				        {"Previous", #date(2023, 11, 1), "Road Bikes", "Final Assembly", "With production steps", 182, 109, 937, 2939, 2002},
+				        {"Previous", #date(2023, 11, 1), "Bottom Brackets", "Subassembly", "With production steps", 87, 47, 437, 1394, 957},
+				        {"Previous", #date(2023, 11, 1), "Cranksets", "Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 11, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 11, 1), "Derailleurs", "Subassembly", "With production steps", 30, 16, 146, 476, 330},
+				        {"Previous", #date(2023, 11, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 82, 46, 416, 1318, 902},
+				        {"Previous", #date(2023, 11, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 112, 64, 576, 1808, 1232},
+				        {"Previous", #date(2023, 11, 1), "Headsets", "Subassembly", "With production steps", 33, 19, 161, 524, 363},
+				        {"Previous", #date(2023, 11, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 14, 11, 91, 245, 154},
+				        {"Previous", #date(2023, 11, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 12, 8, 74, 206, 132},
+				        {"Previous", #date(2023, 11, 1), "Mountain Frames", "No production steps", "No production steps", 56, 0, 0, 560, 616},
+				        {"Previous", #date(2023, 11, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 8, 4, 30, 118, 88},
+				        {"Previous", #date(2023, 11, 1), "Road Frames", "No production steps", "No production steps", 189, 0, 0, 1890, 2079},
+				        {"Previous", #date(2023, 11, 1), "Wheels", "Subassembly", "With production steps", 223, 127, 1147, 3600, 2453},
+				        {"Previous", #date(2023, 11, 1), "Sub-assemblies", "No production steps", "No production steps", 506, 0, 0, 5060, 5566},
+				        {"Previous", #date(2023, 11, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 108, 60, 556, 1744, 1188},
+				        {"Previous", #date(2023, 12, 1), "Mountain Bikes", "Final Assembly", "With production steps", 90, 53, 455, 1445, 990},
+				        {"Previous", #date(2023, 12, 1), "Road Bikes", "Final Assembly", "With production steps", 164, 95, 751, 2555, 1804},
+				        {"Previous", #date(2023, 12, 1), "Bottom Brackets", "Subassembly", "With production steps", 84, 46, 414, 1338, 924},
+				        {"Previous", #date(2023, 12, 1), "Cranksets", "Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 12, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 12, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 146, 487, 341},
+				        {"Previous", #date(2023, 12, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 75, 39, 359, 1184, 825},
+				        {"Previous", #date(2023, 12, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 103, 56, 494, 1627, 1133},
+				        {"Previous", #date(2023, 12, 1), "Headsets", "Subassembly", "With production steps", 33, 18, 156, 519, 363},
+				        {"Previous", #date(2023, 12, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 12, 9, 77, 209, 132},
+				        {"Previous", #date(2023, 12, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 19, 12, 108, 317, 209},
+				        {"Previous", #date(2023, 12, 1), "Mountain Frames", "No production steps", "No production steps", 66, 0, 0, 660, 726},
+				        {"Previous", #date(2023, 12, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 7, 5, 35, 112, 77},
+				        {"Previous", #date(2023, 12, 1), "Road Frames", "No production steps", "No production steps", 166, 0, 0, 1660, 1826},
+				        {"Previous", #date(2023, 12, 1), "Wheels", "Subassembly", "With production steps", 205, 111, 983, 3238, 2255},
+				        {"Previous", #date(2023, 12, 1), "Sub-assemblies", "No production steps", "No production steps", 516, 0, 0, 5160, 5676},
+				        {"Previous", #date(2023, 12, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 101, 54, 484, 1595, 1111},
+				        {"Previous", #date(2024, 1, 1), "Mountain Bikes", "Final Assembly", "With production steps", 96, 52, 372, 1428, 1056},
+				        {"Previous", #date(2024, 1, 1), "Road Bikes", "Final Assembly", "With production steps", 159, 82, 520, 2269, 1749},
+				        {"Previous", #date(2024, 1, 1), "Bottom Brackets", "Subassembly", "With production steps", 83, 40, 292, 1205, 913},
+				        {"Previous", #date(2024, 1, 1), "Cranksets", "Subassembly", "With production steps", 31, 15, 109, 450, 341},
+				        {"Previous", #date(2024, 1, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 15, 109, 450, 341},
+				        {"Previous", #date(2024, 1, 1), "Derailleurs", "Subassembly", "With production steps", 31, 15, 109, 450, 341},
+				        {"Previous", #date(2024, 1, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 71, 32, 216, 997, 781},
+				        {"Previous", #date(2024, 1, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 101, 48, 328, 1439, 1111},
+				        {"Previous", #date(2024, 1, 1), "Headsets", "Subassembly", "With production steps", 33, 17, 119, 482, 363},
+				        {"Previous", #date(2024, 1, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 20, 12, 80, 300, 220},
+				        {"Previous", #date(2024, 1, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 16, 8, 52, 228, 176},
+				        {"Previous", #date(2024, 1, 1), "Mountain Frames", "No production steps", "No production steps", 67, 0, 0, 670, 737},
+				        {"Previous", #date(2024, 1, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 5, 3, 11, 66, 55},
+				        {"Previous", #date(2024, 1, 1), "Road Frames", "No production steps", "No production steps", 163, 0, 0, 1630, 1793},
+				        {"Previous", #date(2024, 1, 1), "Wheels", "Subassembly", "With production steps", 201, 95, 651, 2862, 2211},
+				        {"Previous", #date(2024, 1, 1), "Sub-assemblies", "No production steps", "No production steps", 515, 0, 0, 5150, 5665},
+				        {"Previous", #date(2024, 1, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 99, 46, 318, 1407, 1089},
+				        {"Previous", #date(2024, 2, 1), "Mountain Bikes", "Final Assembly", "With production steps", 82, 46, 432, 1334, 902},
+				        {"Previous", #date(2024, 2, 1), "Road Bikes", "Final Assembly", "With production steps", 162, 87, 631, 2413, 1782},
+				        {"Previous", #date(2024, 2, 1), "Bottom Brackets", "Subassembly", "With production steps", 82, 41, 381, 1283, 902},
+				        {"Previous", #date(2024, 2, 1), "Cranksets", "Subassembly", "With production steps", 29, 15, 143, 462, 319},
+				        {"Previous", #date(2024, 2, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 29, 15, 143, 462, 319},
+				        {"Previous", #date(2024, 2, 1), "Derailleurs", "Subassembly", "With production steps", 29, 15, 143, 462, 319},
+				        {"Previous", #date(2024, 2, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 71, 37, 309, 1090, 781},
+				        {"Previous", #date(2024, 2, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 99, 52, 450, 1539, 1089},
+				        {"Previous", #date(2024, 2, 1), "Headsets", "Subassembly", "With production steps", 31, 17, 153, 494, 341},
+				        {"Previous", #date(2024, 2, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 19, 10, 92, 301, 209},
+				        {"Previous", #date(2024, 2, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 12, 8, 56, 188, 132},
+				        {"Previous", #date(2024, 2, 1), "Mountain Frames", "No production steps", "No production steps", 58, 0, 0, 580, 638},
+				        {"Previous", #date(2024, 2, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 9, 5, 45, 144, 99},
+				        {"Previous", #date(2024, 2, 1), "Road Frames", "No production steps", "No production steps", 162, 0, 0, 1620, 1782},
+				        {"Previous", #date(2024, 2, 1), "Wheels", "Subassembly", "With production steps", 197, 103, 895, 3062, 2167},
+				        {"Previous", #date(2024, 2, 1), "Sub-assemblies", "No production steps", "No production steps", 484, 0, 0, 4840, 5324},
+				        {"Previous", #date(2024, 2, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 97, 50, 440, 1507, 1067},
+				        {"Previous", #date(2024, 3, 1), "Mountain Bikes", "Final Assembly", "With production steps", 87, 47, 371, 1328, 957},
+				        {"Previous", #date(2024, 3, 1), "Road Bikes", "Final Assembly", "With production steps", 164, 109, 821, 2625, 1804},
+				        {"Previous", #date(2024, 3, 1), "Bottom Brackets", "Subassembly", "With production steps", 86, 46, 370, 1316, 946},
+				        {"Previous", #date(2024, 3, 1), "Cranksets", "Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Previous", #date(2024, 3, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Previous", #date(2024, 3, 1), "Derailleurs", "Subassembly", "With production steps", 31, 16, 128, 469, 341},
+				        {"Previous", #date(2024, 3, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 74, 44, 356, 1170, 814},
+				        {"Previous", #date(2024, 3, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 104, 61, 485, 1629, 1144},
+				        {"Previous", #date(2024, 3, 1), "Headsets", "Subassembly", "With production steps", 33, 18, 138, 501, 363},
+				        {"Previous", #date(2024, 3, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 18, 12, 88, 286, 198},
+				        {"Previous", #date(2024, 3, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 10, 4, 38, 148, 110},
+				        {"Previous", #date(2024, 3, 1), "Mountain Frames", "No production steps", "No production steps", 67, 0, 0, 670, 737},
+				        {"Previous", #date(2024, 3, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 4, 4, 28, 72, 44},
+				        {"Previous", #date(2024, 3, 1), "Road Frames", "No production steps", "No production steps", 175, 0, 0, 1750, 1925},
+				        {"Previous", #date(2024, 3, 1), "Wheels", "Subassembly", "With production steps", 207, 121, 965, 3242, 2277},
+				        {"Previous", #date(2024, 3, 1), "Sub-assemblies", "No production steps", "No production steps", 516, 0, 0, 5160, 5676},
+				        {"Previous", #date(2024, 3, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 100, 57, 465, 1565, 1100},
+				        {"Previous", #date(2024, 4, 1), "Mountain Bikes", "Final Assembly", "With production steps", 89, 40, 406, 1385, 979},
+				        {"Previous", #date(2024, 4, 1), "Road Bikes", "Final Assembly", "With production steps", 187, 107, 947, 3004, 2057},
+				        {"Previous", #date(2024, 4, 1), "Bottom Brackets", "Subassembly", "With production steps", 84, 41, 419, 1343, 924},
+				        {"Previous", #date(2024, 4, 1), "Cranksets", "Subassembly", "With production steps", 30, 15, 143, 473, 330},
+				        {"Previous", #date(2024, 4, 1), "Derailleurs", "Frame Forming > Subassembly", "With production steps", 30, 15, 143, 473, 330},
+				        {"Previous", #date(2024, 4, 1), "Derailleurs", "Subassembly", "With production steps", 30, 15, 143, 473, 330},
+				        {"Previous", #date(2024, 4, 1), "Forks", "Frame Forming > Subassembly", "With production steps", 83, 42, 410, 1323, 913},
+				        {"Previous", #date(2024, 4, 1), "Handlebars", "Frame Forming > Frame Welding > Subassembly", "With production steps", 111, 57, 559, 1780, 1221},
+				        {"Previous", #date(2024, 4, 1), "Headsets", "Subassembly", "With production steps", 32, 17, 153, 505, 352},
+				        {"Previous", #date(2024, 4, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 17, 8, 56, 243, 187},
+				        {"Previous", #date(2024, 4, 1), "Mountain Frames", "Frame Forming > Frame Welding > Debur and Polish > Specialized Paint > Subassembly > Final Assembly", "With production steps", 16, 8, 78, 254, 176},
+				        {"Previous", #date(2024, 4, 1), "Mountain Frames", "No production steps", "No production steps", 64, 0, 0, 640, 704},
+				        {"Previous", #date(2024, 4, 1), "Road Frames", "Frame Forming > Frame Welding > Debur and Polish > Paint > Subassembly > Final Assembly", "With production steps", 12, 8, 90, 222, 132},
+				        {"Previous", #date(2024, 4, 1), "Road Frames", "No production steps", "No production steps", 190, 0, 0, 1900, 2090},
+				        {"Previous", #date(2024, 4, 1), "Wheels", "Subassembly", "With production steps", 221, 113, 1113, 3544, 2431},
+				        {"Previous", #date(2024, 4, 1), "Sub-assemblies", "No production steps", "No production steps", 503, 0, 0, 5030, 5533},
+				        {"Previous", #date(2024, 4, 1), "Sub-assemblies", "Subassembly > Final Assembly", "With production steps", 107, 53, 539, 1716, 1177}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

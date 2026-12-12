@@ -1,0 +1,11 @@
+measure,rank,plan,value
+"Work orders on time, test year",1,Today: 11 days for every order,66.4%
+"Work orders on time, live weeks",2,Today: 11 days for every order,68.3%
+"Late work orders, live weeks",3,Today: 11 days for every order,"1,473"
+"Planned value finished late, live weeks",4,Today: 11 days for every order,"$6,796,029"
+"Days allowed per work order, live weeks",5,Today: 11 days for every order,11.0
+"Work orders on time, test year",1,With the allowance (P85),91.9%
+"Work orders on time, live weeks",2,With the allowance (P85),95.1%
+"Late work orders, live weeks",3,With the allowance (P85),228
+"Planned value finished late, live weeks",4,With the allowance (P85),"$235,941"
+"Days allowed per work order, live weeks",5,With the allowance (P85),18.4

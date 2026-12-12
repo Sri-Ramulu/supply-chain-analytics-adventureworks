@@ -1,0 +1,22 @@
+{
+  "name": "AdventureWorks issue tree",
+  "dataColors": [
+    "#F09220",
+    "#0D7B3D",
+    "#8C8C8C",
+    "#1A1A1A",
+    "#F8C88D",
+    "#3BB149",
+    "#B45F06",
+    "#6B6B6B"
+  ],
+  "tableAccent": "#F09220",
+  "foreground": "#1A1A1A",
+  "background": "#FFFFFF",
+  "good": "#0D7B3D",
+  "neutral": "#8C8C8C",
+  "bad": "#B45F06",
+  "maximum": "#F09220",
+  "center": "#F8C88D",
+  "minimum": "#FDEBD3"
+}

@@ -1,0 +1,58 @@
+/// Definitions shown on the Guide page
+table Guide
+	lineageTag: 74f3c3e1-9208-5898-bdad-41f4b3a80ad0
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b9f40d63-b1ab-5483-a8f4-c26d48e1a4c2
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column term
+		dataType: string
+		lineageTag: 3d3bfecc-1e77-5bc3-9adf-d7894a237e86
+		summarizeBy: none
+		sourceColumn: term
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column meaning
+		dataType: string
+		lineageTag: 9fd636b5-95a2-5183-ad6c-ba0b0e258287
+		summarizeBy: none
+		sourceColumn: meaning
+
+		annotation SummarizationSetBy = User
+
+	column how_it_is_calculated
+		dataType: string
+		lineageTag: aa4df04d-dbcf-5e22-b8f7-9d52d21354ee
+		summarizeBy: none
+		sourceColumn: how_it_is_calculated
+
+		annotation SummarizationSetBy = User
+
+	partition Guide = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, term = text, meaning = text, how_it_is_calculated = text], {
+				        {1, "Finished on time (North Star)", "Share of work orders that end on or before their due date.", "Work orders not late ÷ work orders due, counted in the month they are due."},
+				        {2, "The two windows", "Current = May 2024 to April 2025, the last 12 months every activity covers. Previous = the 12 months before.", "The same windows as Dashboard 1 · Scorecard."},
+				        {3, "Production steps", "A work order has production steps when the routing table lists work centres for it.", "With production steps = at least one step on record. No production steps = none."},
+				        {4, "Route", "The work centres a work order passes through, in step order.", "Step names joined in the order of the step number."},
+				        {5, "Mix effect", "Points of on-time rate moved because the share of a product in all work orders changed.", "−100 × (change in its share of work orders) × (its average late rate)."},
+				        {6, "Rate effect", "Points of on-time rate moved because the late rate of a product changed.", "−100 × (its average share of work orders) × (change in its late rate)."},
+				        {7, "Midpoint method", "Each effect moves one factor and holds the other at the average of the two windows, so mix + rate equals the change exactly.", "Computed for each of the 19 product-and-route groups, then added up. A product made in one window only keeps that window's late rate."},
+				        {8, "Days allowed", "What the plan gives a work order.", "Due date − start date."},
+				        {9, "Days taken", "What the work order needed.", "End date − start date."}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

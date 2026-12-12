@@ -1,0 +1,48 @@
+object,kind,description,registered_on
+presentation.bridge_bill_of_materials,table,"Bridge: the bill of materials in use today, assembly to part.",2026-12-10
+presentation.bridge_product_vendor,table,"Bridge: vendor terms per product: lead time, price, minimum and maximum order.",2026-12-10
+presentation.dim_category,table,"Category dimension: Bikes, Components, Clothing, Accessories. Top of the snowflake branch.",2026-12-10
+presentation.dim_date,table,Date dimension: one row per day from the first to the last date in any process.,2026-12-10
+presentation.dim_location,table,"Location dimension: 7 work centers and 7 store rooms, with hourly cost and hours available.",2026-12-10
+presentation.dim_product,table,"Product dimension: 504 products with make or buy, product type, cost and the cost_missing, has_stock_row and has_bill_of_materials flags.",2026-12-10
+presentation.dim_subcategory,table,"Subcategory dimension: one row per subcategory, linked to its category.",2026-12-10
+presentation.dim_vendor,table,"Vendor dimension: one row per vendor, company names only.",2026-12-10
+presentation.fact_purchase_line,table,"Fact: one row per purchase order line, flagged due_before_order; no receipt date exists.",2026-12-10
+presentation.fact_sales_line,table,Fact: one row per customer order line; the demand the plan must cover.,2026-12-10
+presentation.fact_stock_on_hand,table,"Fact: stock today by product and location; one snapshot, no history.",2026-12-10
+presentation.fact_work_order,table,"Fact: one row per work order with steps, planned and actual days and the on-time flag (the North Star). Input to Notebook 04.",2026-12-10
+presentation.fact_work_order_step,table,Fact: one row per work order step at a work center.,2026-12-10
+presentation.kpi_issue_tree_bridge,table,"KPI table: the change in the on-time rate split into a mix and a rate effect, for Dashboard 2 (03_issue_tree/bridge.csv).",2026-12-10
+presentation.kpi_issue_tree_days_taken,table,"KPI table: days taken against days allowed in both windows, for Dashboard 2 (03_issue_tree/days_taken.csv).",2026-12-10
+presentation.kpi_issue_tree_work_orders,table,"KPI table: work orders of both windows by category, subcategory and route, for Dashboard 2 (03_issue_tree/work_orders.csv).",2026-12-10
+presentation.kpi_scorecard,table,"KPI table: the North Star and the scorecard KPIs, the last 12 complete months against the 12 before.",2026-12-10
+presentation.kpi_scorecard_monthly,table,KPI table: one row per month with the measures Dashboard 1 reads (02_scorecard/monthly.csv).,2026-12-10
+presentation.kpi_scorecard_stock,table,"KPI table: stock on hand by product type and make or buy, for Dashboard 1 (02_scorecard/stock.csv).",2026-12-10
+staging.BillOfMaterials,view,"AdventureWorks BillOfMaterials: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.Location,view,"AdventureWorks Location: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.Product,view,"AdventureWorks Product: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.ProductCategory,view,"AdventureWorks ProductCategory: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.ProductInventory,view,"AdventureWorks ProductInventory: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.ProductSubcategory,view,"AdventureWorks ProductSubcategory: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.ProductVendor,view,"AdventureWorks ProductVendor: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.PurchaseOrderDetail,view,"AdventureWorks PurchaseOrderDetail: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.PurchaseOrderHeader,view,"AdventureWorks PurchaseOrderHeader: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.SalesOrderDetail,view,"AdventureWorks SalesOrderDetail: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.SalesOrderHeader,view,"AdventureWorks SalesOrderHeader: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.Vendor,view,"AdventureWorks Vendor: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.WorkOrder,view,"AdventureWorks WorkOrder: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+staging.WorkOrderRouting,view,"AdventureWorks WorkOrderRouting: Microsoft sample, MIT license, tab-separated, no header. Grain confirmed in 2.1.",2026-12-10
+transform.bill_of_materials,table,"Typed copy of the AdventureWorks source, values unchanged: bill of materials.",2026-12-10
+transform.location,table,"Typed copy of the AdventureWorks source, values unchanged: location.",2026-12-10
+transform.product,table,"Typed copy of the AdventureWorks source, values unchanged: product.",2026-12-10
+transform.product_category,table,"Typed copy of the AdventureWorks source, values unchanged: product category.",2026-12-10
+transform.product_inventory,table,"Typed copy of the AdventureWorks source, values unchanged: product inventory.",2026-12-10
+transform.product_subcategory,table,"Typed copy of the AdventureWorks source, values unchanged: product subcategory.",2026-12-10
+transform.product_vendor,table,"Typed copy of the AdventureWorks source, values unchanged: product vendor.",2026-12-10
+transform.purchase_order,table,"Typed copy of the AdventureWorks source, values unchanged: purchase order.",2026-12-10
+transform.purchase_order_line,table,"Typed copy of the AdventureWorks source, values unchanged: purchase order line.",2026-12-10
+transform.sales_order,table,"Typed copy of the AdventureWorks source, values unchanged: sales order.",2026-12-10
+transform.sales_order_line,table,"Typed copy of the AdventureWorks source, values unchanged: sales order line.",2026-12-10
+transform.vendor,table,"Typed copy of the AdventureWorks source, values unchanged: vendor.",2026-12-10
+transform.work_order,table,"Typed copy of the AdventureWorks source, values unchanged: work order.",2026-12-10
+transform.work_order_step,table,"Typed copy of the AdventureWorks source, values unchanged: work order step.",2026-12-10

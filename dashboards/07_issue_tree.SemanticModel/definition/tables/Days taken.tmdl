@@ -1,0 +1,387 @@
+/// data/exports/07_issue_tree/days_taken.csv: work orders by the days they took from start to end
+table 'Days taken'
+	lineageTag: a4b9f79c-d5e6-5ddd-94ca-0aadcd537ae5
+
+	/// Work orders of the current window, for the days-taken chart
+	measure 'Work orders by days taken' = CALCULATE ( SUM ( 'Days taken'[work_orders] ), 'Days taken'[period] = "Current" )
+		formatString: #,0
+		lineageTag: 57ba8bea-263e-542d-8f94-33b9c287621f
+
+	/// Fewest days a work order with production steps took
+	measure 'Fastest with production steps' = CALCULATE ( MIN ( 'Days taken'[days_taken] ), 'Days taken'[period] = "Current", 'Days taken'[production_steps] = "With production steps" )
+		formatString: 0
+		lineageTag: 447f1a4f-790e-5fec-a23e-cdaebf81a442
+
+	/// Most days a work order with production steps took
+	measure 'Slowest with production steps' = CALCULATE ( MAX ( 'Days taken'[days_taken] ), 'Days taken'[period] = "Current", 'Days taken'[production_steps] = "With production steps" )
+		formatString: 0
+		lineageTag: 9b7ee1fa-0b60-59f6-b0bf-041e5b1d0e4c
+
+	column period
+		dataType: string
+		lineageTag: f4456614-b60d-5de6-aa02-707912a589b9
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = User
+
+	column subcategory
+		dataType: string
+		lineageTag: 267afabe-fd2e-50d7-8c50-58f823c4d654
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = User
+
+	column production_steps
+		dataType: string
+		lineageTag: f2a76632-a18a-520e-800f-af0e8aeba443
+		summarizeBy: none
+		sourceColumn: production_steps
+
+		annotation SummarizationSetBy = User
+
+	column days_taken
+		dataType: int64
+		formatString: 0
+		lineageTag: ca36c122-afef-562b-8f77-b3b6d85d746f
+		summarizeBy: none
+		sourceColumn: days_taken
+
+		annotation SummarizationSetBy = User
+
+	column work_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eae832a-33f1-5e1d-8e96-39ab0bb5b4e7
+		summarizeBy: none
+		sourceColumn: work_orders
+
+		annotation SummarizationSetBy = User
+
+	column finished_late
+		dataType: int64
+		formatString: 0
+		lineageTag: b8c90cc2-2e3f-5fc3-a1a1-3476443d295d
+		summarizeBy: none
+		sourceColumn: finished_late
+
+		annotation SummarizationSetBy = User
+
+	partition 'Days taken' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [period = text, subcategory = text, production_steps = text, days_taken = Int64.Type, work_orders = Int64.Type, finished_late = Int64.Type], {
+				        {"Current", "Mountain Bikes", "With production steps", 11, 1016, 0},
+				        {"Current", "Mountain Bikes", "With production steps", 12, 131, 131},
+				        {"Current", "Mountain Bikes", "With production steps", 14, 131, 131},
+				        {"Current", "Mountain Bikes", "With production steps", 16, 292, 292},
+				        {"Current", "Mountain Bikes", "With production steps", 18, 156, 156},
+				        {"Current", "Mountain Bikes", "With production steps", 20, 135, 135},
+				        {"Current", "Mountain Bikes", "With production steps", 22, 69, 69},
+				        {"Current", "Mountain Bikes", "With production steps", 24, 73, 73},
+				        {"Current", "Mountain Bikes", "With production steps", 26, 68, 68},
+				        {"Current", "Mountain Bikes", "With production steps", 28, 76, 76},
+				        {"Current", "Mountain Bikes", "With production steps", 30, 79, 79},
+				        {"Current", "Mountain Bikes", "With production steps", 32, 46, 46},
+				        {"Current", "Road Bikes", "With production steps", 11, 1315, 0},
+				        {"Current", "Road Bikes", "With production steps", 12, 189, 189},
+				        {"Current", "Road Bikes", "With production steps", 14, 201, 201},
+				        {"Current", "Road Bikes", "With production steps", 16, 334, 334},
+				        {"Current", "Road Bikes", "With production steps", 18, 186, 186},
+				        {"Current", "Road Bikes", "With production steps", 20, 172, 172},
+				        {"Current", "Road Bikes", "With production steps", 22, 104, 104},
+				        {"Current", "Road Bikes", "With production steps", 24, 88, 88},
+				        {"Current", "Road Bikes", "With production steps", 26, 85, 85},
+				        {"Current", "Road Bikes", "With production steps", 28, 85, 85},
+				        {"Current", "Road Bikes", "With production steps", 30, 87, 87},
+				        {"Current", "Road Bikes", "With production steps", 32, 54, 54},
+				        {"Current", "Touring Bikes", "With production steps", 11, 739, 0},
+				        {"Current", "Touring Bikes", "With production steps", 12, 107, 107},
+				        {"Current", "Touring Bikes", "With production steps", 14, 89, 89},
+				        {"Current", "Touring Bikes", "With production steps", 16, 283, 283},
+				        {"Current", "Touring Bikes", "With production steps", 18, 105, 105},
+				        {"Current", "Touring Bikes", "With production steps", 20, 103, 103},
+				        {"Current", "Touring Bikes", "With production steps", 22, 57, 57},
+				        {"Current", "Touring Bikes", "With production steps", 24, 57, 57},
+				        {"Current", "Touring Bikes", "With production steps", 26, 43, 43},
+				        {"Current", "Touring Bikes", "With production steps", 28, 47, 47},
+				        {"Current", "Touring Bikes", "With production steps", 30, 60, 60},
+				        {"Current", "Touring Bikes", "With production steps", 32, 31, 31},
+				        {"Current", "Bottom Brackets", "With production steps", 11, 531, 0},
+				        {"Current", "Bottom Brackets", "With production steps", 12, 71, 71},
+				        {"Current", "Bottom Brackets", "With production steps", 14, 72, 72},
+				        {"Current", "Bottom Brackets", "With production steps", 16, 91, 91},
+				        {"Current", "Bottom Brackets", "With production steps", 18, 71, 71},
+				        {"Current", "Bottom Brackets", "With production steps", 20, 72, 72},
+				        {"Current", "Bottom Brackets", "With production steps", 22, 36, 36},
+				        {"Current", "Bottom Brackets", "With production steps", 24, 36, 36},
+				        {"Current", "Bottom Brackets", "With production steps", 26, 36, 36},
+				        {"Current", "Bottom Brackets", "With production steps", 28, 36, 36},
+				        {"Current", "Bottom Brackets", "With production steps", 30, 35, 35},
+				        {"Current", "Bottom Brackets", "With production steps", 32, 21, 21},
+				        {"Current", "Cranksets", "With production steps", 11, 482, 0},
+				        {"Current", "Cranksets", "With production steps", 12, 66, 66},
+				        {"Current", "Cranksets", "With production steps", 14, 63, 63},
+				        {"Current", "Cranksets", "With production steps", 16, 89, 89},
+				        {"Current", "Cranksets", "With production steps", 18, 66, 66},
+				        {"Current", "Cranksets", "With production steps", 20, 65, 65},
+				        {"Current", "Cranksets", "With production steps", 22, 32, 32},
+				        {"Current", "Cranksets", "With production steps", 24, 33, 33},
+				        {"Current", "Cranksets", "With production steps", 26, 32, 32},
+				        {"Current", "Cranksets", "With production steps", 28, 31, 31},
+				        {"Current", "Cranksets", "With production steps", 30, 32, 32},
+				        {"Current", "Cranksets", "With production steps", 32, 21, 21},
+				        {"Current", "Derailleurs", "With production steps", 11, 356, 0},
+				        {"Current", "Derailleurs", "With production steps", 12, 48, 48},
+				        {"Current", "Derailleurs", "With production steps", 14, 48, 48},
+				        {"Current", "Derailleurs", "With production steps", 16, 67, 67},
+				        {"Current", "Derailleurs", "With production steps", 18, 48, 48},
+				        {"Current", "Derailleurs", "With production steps", 20, 48, 48},
+				        {"Current", "Derailleurs", "With production steps", 22, 24, 24},
+				        {"Current", "Derailleurs", "With production steps", 24, 24, 24},
+				        {"Current", "Derailleurs", "With production steps", 26, 24, 24},
+				        {"Current", "Derailleurs", "With production steps", 28, 24, 24},
+				        {"Current", "Derailleurs", "With production steps", 30, 24, 24},
+				        {"Current", "Derailleurs", "With production steps", 32, 14, 14},
+				        {"Current", "Forks", "With production steps", 11, 530, 0},
+				        {"Current", "Forks", "With production steps", 12, 69, 69},
+				        {"Current", "Forks", "With production steps", 14, 71, 71},
+				        {"Current", "Forks", "With production steps", 16, 74, 74},
+				        {"Current", "Forks", "With production steps", 18, 71, 71},
+				        {"Current", "Forks", "With production steps", 20, 70, 70},
+				        {"Current", "Forks", "With production steps", 22, 36, 36},
+				        {"Current", "Forks", "With production steps", 24, 34, 34},
+				        {"Current", "Forks", "With production steps", 26, 35, 35},
+				        {"Current", "Forks", "With production steps", 28, 36, 36},
+				        {"Current", "Forks", "With production steps", 30, 36, 36},
+				        {"Current", "Forks", "With production steps", 32, 21, 21},
+				        {"Current", "Handlebars", "With production steps", 11, 1074, 0},
+				        {"Current", "Handlebars", "With production steps", 12, 144, 144},
+				        {"Current", "Handlebars", "With production steps", 14, 147, 147},
+				        {"Current", "Handlebars", "With production steps", 16, 211, 211},
+				        {"Current", "Handlebars", "With production steps", 18, 148, 148},
+				        {"Current", "Handlebars", "With production steps", 20, 145, 145},
+				        {"Current", "Handlebars", "With production steps", 22, 74, 74},
+				        {"Current", "Handlebars", "With production steps", 24, 73, 73},
+				        {"Current", "Handlebars", "With production steps", 26, 70, 70},
+				        {"Current", "Handlebars", "With production steps", 28, 78, 78},
+				        {"Current", "Handlebars", "With production steps", 30, 76, 76},
+				        {"Current", "Handlebars", "With production steps", 32, 45, 45},
+				        {"Current", "Headsets", "With production steps", 11, 482, 0},
+				        {"Current", "Headsets", "With production steps", 12, 66, 66},
+				        {"Current", "Headsets", "With production steps", 14, 63, 63},
+				        {"Current", "Headsets", "With production steps", 16, 66, 66},
+				        {"Current", "Headsets", "With production steps", 18, 66, 66},
+				        {"Current", "Headsets", "With production steps", 20, 65, 65},
+				        {"Current", "Headsets", "With production steps", 22, 32, 32},
+				        {"Current", "Headsets", "With production steps", 24, 33, 33},
+				        {"Current", "Headsets", "With production steps", 26, 32, 32},
+				        {"Current", "Headsets", "With production steps", 28, 31, 31},
+				        {"Current", "Headsets", "With production steps", 30, 32, 32},
+				        {"Current", "Headsets", "With production steps", 32, 21, 21},
+				        {"Current", "Mountain Frames", "No production steps", 10, 1738, 0},
+				        {"Current", "Mountain Frames", "With production steps", 11, 302, 0},
+				        {"Current", "Mountain Frames", "With production steps", 12, 43, 43},
+				        {"Current", "Mountain Frames", "With production steps", 14, 41, 41},
+				        {"Current", "Mountain Frames", "With production steps", 16, 115, 115},
+				        {"Current", "Mountain Frames", "With production steps", 18, 46, 46},
+				        {"Current", "Mountain Frames", "With production steps", 20, 43, 43},
+				        {"Current", "Mountain Frames", "With production steps", 22, 21, 21},
+				        {"Current", "Mountain Frames", "With production steps", 24, 21, 21},
+				        {"Current", "Mountain Frames", "With production steps", 26, 21, 21},
+				        {"Current", "Mountain Frames", "With production steps", 28, 25, 25},
+				        {"Current", "Mountain Frames", "With production steps", 30, 18, 18},
+				        {"Current", "Mountain Frames", "With production steps", 32, 9, 9},
+				        {"Current", "Road Frames", "No production steps", 10, 2598, 0},
+				        {"Current", "Road Frames", "With production steps", 11, 70, 0},
+				        {"Current", "Road Frames", "With production steps", 12, 11, 11},
+				        {"Current", "Road Frames", "With production steps", 14, 8, 8},
+				        {"Current", "Road Frames", "With production steps", 16, 31, 31},
+				        {"Current", "Road Frames", "With production steps", 18, 9, 9},
+				        {"Current", "Road Frames", "With production steps", 20, 12, 12},
+				        {"Current", "Road Frames", "With production steps", 22, 8, 8},
+				        {"Current", "Road Frames", "With production steps", 24, 5, 5},
+				        {"Current", "Road Frames", "With production steps", 26, 4, 4},
+				        {"Current", "Road Frames", "With production steps", 28, 5, 5},
+				        {"Current", "Road Frames", "With production steps", 30, 4, 4},
+				        {"Current", "Road Frames", "With production steps", 32, 2, 2},
+				        {"Current", "Touring Frames", "No production steps", 10, 1723, 0},
+				        {"Current", "Wheels", "With production steps", 11, 1938, 0},
+				        {"Current", "Wheels", "With production steps", 12, 256, 256},
+				        {"Current", "Wheels", "With production steps", 14, 264, 264},
+				        {"Current", "Wheels", "With production steps", 16, 284, 284},
+				        {"Current", "Wheels", "With production steps", 18, 260, 260},
+				        {"Current", "Wheels", "With production steps", 20, 256, 256},
+				        {"Current", "Wheels", "With production steps", 22, 132, 132},
+				        {"Current", "Wheels", "With production steps", 24, 132, 132},
+				        {"Current", "Wheels", "With production steps", 26, 128, 128},
+				        {"Current", "Wheels", "With production steps", 28, 136, 136},
+				        {"Current", "Wheels", "With production steps", 30, 132, 132},
+				        {"Current", "Wheels", "With production steps", 32, 82, 82},
+				        {"Current", "Sub-assemblies", "No production steps", 10, 6523, 0},
+				        {"Current", "Sub-assemblies", "With production steps", 11, 1165, 0},
+				        {"Current", "Sub-assemblies", "With production steps", 12, 155, 155},
+				        {"Current", "Sub-assemblies", "With production steps", 14, 159, 159},
+				        {"Current", "Sub-assemblies", "With production steps", 16, 170, 170},
+				        {"Current", "Sub-assemblies", "With production steps", 18, 161, 161},
+				        {"Current", "Sub-assemblies", "With production steps", 20, 155, 155},
+				        {"Current", "Sub-assemblies", "With production steps", 22, 81, 81},
+				        {"Current", "Sub-assemblies", "With production steps", 24, 81, 81},
+				        {"Current", "Sub-assemblies", "With production steps", 26, 74, 74},
+				        {"Current", "Sub-assemblies", "With production steps", 28, 80, 80},
+				        {"Current", "Sub-assemblies", "With production steps", 30, 81, 81},
+				        {"Current", "Sub-assemblies", "With production steps", 32, 50, 50},
+				        {"Previous", "Mountain Bikes", "With production steps", 11, 386, 0},
+				        {"Previous", "Mountain Bikes", "With production steps", 12, 41, 41},
+				        {"Previous", "Mountain Bikes", "With production steps", 14, 43, 43},
+				        {"Previous", "Mountain Bikes", "With production steps", 16, 138, 138},
+				        {"Previous", "Mountain Bikes", "With production steps", 18, 50, 50},
+				        {"Previous", "Mountain Bikes", "With production steps", 20, 46, 46},
+				        {"Previous", "Mountain Bikes", "With production steps", 22, 25, 25},
+				        {"Previous", "Mountain Bikes", "With production steps", 24, 28, 28},
+				        {"Previous", "Mountain Bikes", "With production steps", 26, 29, 29},
+				        {"Previous", "Mountain Bikes", "With production steps", 28, 34, 34},
+				        {"Previous", "Mountain Bikes", "With production steps", 30, 15, 15},
+				        {"Previous", "Mountain Bikes", "With production steps", 32, 17, 17},
+				        {"Previous", "Road Bikes", "With production steps", 11, 838, 0},
+				        {"Previous", "Road Bikes", "With production steps", 12, 118, 118},
+				        {"Previous", "Road Bikes", "With production steps", 14, 129, 129},
+				        {"Previous", "Road Bikes", "With production steps", 16, 356, 356},
+				        {"Previous", "Road Bikes", "With production steps", 18, 120, 120},
+				        {"Previous", "Road Bikes", "With production steps", 20, 113, 113},
+				        {"Previous", "Road Bikes", "With production steps", 22, 58, 58},
+				        {"Previous", "Road Bikes", "With production steps", 24, 41, 41},
+				        {"Previous", "Road Bikes", "With production steps", 26, 60, 60},
+				        {"Previous", "Road Bikes", "With production steps", 28, 67, 67},
+				        {"Previous", "Road Bikes", "With production steps", 30, 45, 45},
+				        {"Previous", "Road Bikes", "With production steps", 32, 35, 35},
+				        {"Previous", "Bottom Brackets", "With production steps", 11, 461, 0},
+				        {"Previous", "Bottom Brackets", "With production steps", 12, 60, 60},
+				        {"Previous", "Bottom Brackets", "With production steps", 14, 61, 61},
+				        {"Previous", "Bottom Brackets", "With production steps", 16, 64, 64},
+				        {"Previous", "Bottom Brackets", "With production steps", 18, 65, 65},
+				        {"Previous", "Bottom Brackets", "With production steps", 20, 60, 60},
+				        {"Previous", "Bottom Brackets", "With production steps", 22, 34, 34},
+				        {"Previous", "Bottom Brackets", "With production steps", 24, 32, 32},
+				        {"Previous", "Bottom Brackets", "With production steps", 26, 32, 32},
+				        {"Previous", "Bottom Brackets", "With production steps", 28, 32, 32},
+				        {"Previous", "Bottom Brackets", "With production steps", 30, 29, 29},
+				        {"Previous", "Bottom Brackets", "With production steps", 32, 19, 19},
+				        {"Previous", "Cranksets", "With production steps", 11, 193, 0},
+				        {"Previous", "Cranksets", "With production steps", 12, 26, 26},
+				        {"Previous", "Cranksets", "With production steps", 14, 26, 26},
+				        {"Previous", "Cranksets", "With production steps", 16, 26, 26},
+				        {"Previous", "Cranksets", "With production steps", 18, 27, 27},
+				        {"Previous", "Cranksets", "With production steps", 20, 26, 26},
+				        {"Previous", "Cranksets", "With production steps", 22, 13, 13},
+				        {"Previous", "Cranksets", "With production steps", 24, 12, 12},
+				        {"Previous", "Cranksets", "With production steps", 26, 12, 12},
+				        {"Previous", "Cranksets", "With production steps", 28, 13, 13},
+				        {"Previous", "Cranksets", "With production steps", 30, 12, 12},
+				        {"Previous", "Cranksets", "With production steps", 32, 7, 7},
+				        {"Previous", "Derailleurs", "With production steps", 11, 360, 0},
+				        {"Previous", "Derailleurs", "With production steps", 12, 48, 48},
+				        {"Previous", "Derailleurs", "With production steps", 14, 48, 48},
+				        {"Previous", "Derailleurs", "With production steps", 16, 48, 48},
+				        {"Previous", "Derailleurs", "With production steps", 18, 48, 48},
+				        {"Previous", "Derailleurs", "With production steps", 20, 48, 48},
+				        {"Previous", "Derailleurs", "With production steps", 22, 24, 24},
+				        {"Previous", "Derailleurs", "With production steps", 24, 24, 24},
+				        {"Previous", "Derailleurs", "With production steps", 26, 24, 24},
+				        {"Previous", "Derailleurs", "With production steps", 28, 24, 24},
+				        {"Previous", "Derailleurs", "With production steps", 30, 22, 22},
+				        {"Previous", "Derailleurs", "With production steps", 32, 14, 14},
+				        {"Previous", "Forks", "With production steps", 11, 398, 0},
+				        {"Previous", "Forks", "With production steps", 12, 53, 53},
+				        {"Previous", "Forks", "With production steps", 14, 54, 54},
+				        {"Previous", "Forks", "With production steps", 16, 82, 82},
+				        {"Previous", "Forks", "With production steps", 18, 58, 58},
+				        {"Previous", "Forks", "With production steps", 20, 52, 52},
+				        {"Previous", "Forks", "With production steps", 22, 30, 30},
+				        {"Previous", "Forks", "With production steps", 24, 24, 24},
+				        {"Previous", "Forks", "With production steps", 26, 26, 26},
+				        {"Previous", "Forks", "With production steps", 28, 27, 27},
+				        {"Previous", "Forks", "With production steps", 30, 22, 22},
+				        {"Previous", "Forks", "With production steps", 32, 17, 17},
+				        {"Previous", "Handlebars", "With production steps", 11, 551, 0},
+				        {"Previous", "Handlebars", "With production steps", 12, 70, 70},
+				        {"Previous", "Handlebars", "With production steps", 14, 75, 75},
+				        {"Previous", "Handlebars", "With production steps", 16, 136, 136},
+				        {"Previous", "Handlebars", "With production steps", 18, 79, 79},
+				        {"Previous", "Handlebars", "With production steps", 20, 70, 70},
+				        {"Previous", "Handlebars", "With production steps", 22, 41, 41},
+				        {"Previous", "Handlebars", "With production steps", 24, 36, 36},
+				        {"Previous", "Handlebars", "With production steps", 26, 38, 38},
+				        {"Previous", "Handlebars", "With production steps", 28, 38, 38},
+				        {"Previous", "Handlebars", "With production steps", 30, 31, 31},
+				        {"Previous", "Handlebars", "With production steps", 32, 23, 23},
+				        {"Previous", "Headsets", "With production steps", 11, 193, 0},
+				        {"Previous", "Headsets", "With production steps", 12, 26, 26},
+				        {"Previous", "Headsets", "With production steps", 14, 26, 26},
+				        {"Previous", "Headsets", "With production steps", 16, 54, 54},
+				        {"Previous", "Headsets", "With production steps", 18, 27, 27},
+				        {"Previous", "Headsets", "With production steps", 20, 26, 26},
+				        {"Previous", "Headsets", "With production steps", 22, 13, 13},
+				        {"Previous", "Headsets", "With production steps", 24, 12, 12},
+				        {"Previous", "Headsets", "With production steps", 26, 12, 12},
+				        {"Previous", "Headsets", "With production steps", 28, 13, 13},
+				        {"Previous", "Headsets", "With production steps", 30, 12, 12},
+				        {"Previous", "Headsets", "With production steps", 32, 7, 7},
+				        {"Previous", "Mountain Frames", "No production steps", 10, 650, 0},
+				        {"Previous", "Mountain Frames", "With production steps", 11, 116, 0},
+				        {"Previous", "Mountain Frames", "With production steps", 12, 16, 16},
+				        {"Previous", "Mountain Frames", "With production steps", 14, 10, 10},
+				        {"Previous", "Mountain Frames", "With production steps", 16, 78, 78},
+				        {"Previous", "Mountain Frames", "With production steps", 18, 15, 15},
+				        {"Previous", "Mountain Frames", "With production steps", 20, 15, 15},
+				        {"Previous", "Mountain Frames", "With production steps", 22, 11, 11},
+				        {"Previous", "Mountain Frames", "With production steps", 24, 8, 8},
+				        {"Previous", "Mountain Frames", "With production steps", 26, 9, 9},
+				        {"Previous", "Mountain Frames", "With production steps", 28, 11, 11},
+				        {"Previous", "Mountain Frames", "With production steps", 30, 3, 3},
+				        {"Previous", "Mountain Frames", "With production steps", 32, 6, 6},
+				        {"Previous", "Road Frames", "No production steps", 10, 2075, 0},
+				        {"Previous", "Road Frames", "With production steps", 11, 26, 0},
+				        {"Previous", "Road Frames", "With production steps", 12, 4, 4},
+				        {"Previous", "Road Frames", "With production steps", 14, 3, 3},
+				        {"Previous", "Road Frames", "With production steps", 16, 22, 22},
+				        {"Previous", "Road Frames", "With production steps", 18, 4, 4},
+				        {"Previous", "Road Frames", "With production steps", 20, 2, 2},
+				        {"Previous", "Road Frames", "With production steps", 22, 3, 3},
+				        {"Previous", "Road Frames", "With production steps", 24, 3, 3},
+				        {"Previous", "Road Frames", "With production steps", 26, 1, 1},
+				        {"Previous", "Road Frames", "With production steps", 28, 2, 2},
+				        {"Previous", "Road Frames", "With production steps", 30, 1, 1},
+				        {"Previous", "Road Frames", "With production steps", 32, 1, 1},
+				        {"Previous", "Wheels", "With production steps", 11, 1102, 0},
+				        {"Previous", "Wheels", "With production steps", 12, 140, 140},
+				        {"Previous", "Wheels", "With production steps", 14, 150, 150},
+				        {"Previous", "Wheels", "With production steps", 16, 261, 261},
+				        {"Previous", "Wheels", "With production steps", 18, 158, 158},
+				        {"Previous", "Wheels", "With production steps", 20, 140, 140},
+				        {"Previous", "Wheels", "With production steps", 22, 82, 82},
+				        {"Previous", "Wheels", "With production steps", 24, 72, 72},
+				        {"Previous", "Wheels", "With production steps", 26, 76, 76},
+				        {"Previous", "Wheels", "With production steps", 28, 76, 76},
+				        {"Previous", "Wheels", "With production steps", 30, 62, 62},
+				        {"Previous", "Wheels", "With production steps", 32, 46, 46},
+				        {"Previous", "Sub-assemblies", "No production steps", 10, 6079, 0},
+				        {"Previous", "Sub-assemblies", "With production steps", 11, 551, 0},
+				        {"Previous", "Sub-assemblies", "With production steps", 12, 70, 70},
+				        {"Previous", "Sub-assemblies", "With production steps", 14, 75, 75},
+				        {"Previous", "Sub-assemblies", "With production steps", 16, 95, 95},
+				        {"Previous", "Sub-assemblies", "With production steps", 18, 79, 79},
+				        {"Previous", "Sub-assemblies", "With production steps", 20, 70, 70},
+				        {"Previous", "Sub-assemblies", "With production steps", 22, 41, 41},
+				        {"Previous", "Sub-assemblies", "With production steps", 24, 36, 36},
+				        {"Previous", "Sub-assemblies", "With production steps", 26, 38, 38},
+				        {"Previous", "Sub-assemblies", "With production steps", 28, 38, 38},
+				        {"Previous", "Sub-assemblies", "With production steps", 30, 31, 31},
+				        {"Previous", "Sub-assemblies", "With production steps", 32, 23, 23}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
