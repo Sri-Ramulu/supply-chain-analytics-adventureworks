@@ -1,8 +1,83 @@
-# Microsoft AdventureWorks · Production Planning
+<p align="center"><img src="docs/banner.png" alt="AdventureWorks · Production Planning" width="100%"></p>
+
+# AdventureWorks · Production Planning
+
+**A start date every work order can keep.**  
+Give production planners a time allowance per route, scheduled back through the bill of materials, without overloading any work centre.
+
+![Python](https://img.shields.io/badge/Python-notebooks-3776AB?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?style=flat-square) ![Oracle](https://img.shields.io/badge/Oracle-Autonomous%20DB-F80000?style=flat-square) ![Snowflake](https://img.shields.io/badge/Snowflake-warehouse-29B5E8?style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-challenger-2E7D32?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-scorecard-217346?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-issue%20tree-F2C811?style=flat-square) ![Tableau](https://img.shields.io/badge/Tableau-closed%20loop-E97627?style=flat-square)
 
 **SCOR P4 Plan Transform** · *Which parts must we make or buy, how many and by what date, to build every bike on time?*
 
 Project ③ of three connected supply chain projects: ① Walmart M5 (forecast and range) → ② PwC Bibitor (stock rule) → ③ AdventureWorks (dated make and buy plan).
+
+> Built on Microsoft's AdventureWorks sample database (14 of 71 tables, 310,232 rows, MIT license), a fictional bike maker.
+
+## The result
+
+| Test year | Today: 11 days for every order | With the allowance per route |
+|---|---|---|
+| Work orders on time | 66.4% | **91.9%** |
+| On time in the live weeks | 68.3% | **95.1%** |
+| Late work orders | 11,405 | **2,767** |
+| Busiest day per work centre | today's | **at or below today's** |
+
+Learned on the previous 12 months and replayed on the test window. A replay, not a live plant trial.
+
+## See it
+
+| Scorecard · Excel | Issue tree · Power BI |
+|---|---|
+| ![Scorecard](docs/screenshots/scorecard.png) | ![Issue tree](docs/screenshots/issue_tree.png) |
+| **What happened?** The North Star and a balanced scorecard, every figure a formula. | **Why did it happen?** The change split into its drivers, down to the root cause. |
+
+**Closed loop · Tableau.** Prediction against outcome, action against outcome, and drift, rescored every cycle.
+
+![Closed loop](docs/screenshots/closed_loop.png)
+
+Architecture and schema: [`reports/01_architecture.png`](reports/01_architecture.png) · [`reports/02_schema.png`](reports/02_schema.png). All dashboards as PDFs in [`dashboards/`](dashboards/).
+
+## Contents
+
+[The problem](#the-problem) · [How it works](#how-it-works) · [What's in it](#whats-in-it) · [What is checked, and what isn't](#what-is-checked-and-what-isnt) · [Seven stages in detail](#seven-stages-seven-files) · [How to run](#how-to-run) · [Built with](#built-with)
+
+## The problem
+
+The plant has 7 work centres and gives every work order the same 11 days. On time fell from 69.7% to 66.4%, not because the plant got slower but because the mix shifted to orders with production steps, which take 15.6 days against 10 without. Planners need an allowance that fits each route.
+
+## How it works
+
+1. **Land.** 14 AdventureWorks tables sit in Oracle Autonomous Database on Oracle Cloud.
+2. **Build.** The notebooks build a data warehouse in DuckDB (Staging → Transform → Presentation, a snowflake schema with a 4-level bill of materials) and copy every layer to Snowflake, counted back.
+3. **Explain.** A balanced scorecard (Excel) and an issue tree (Power BI): the mix explains the whole fall in on time (−3.93 points); the rate itself eased (+0.63).
+4. **Predict.** A simple table of days taken by route and size, tested against a LightGBM challenger: the table holds, and a planner can read every cell.
+5. **Decide.** An allowance per route, scheduled back through the bill of materials and levelled so no work centre is busier than today.
+6. **Close the loop.** A Tableau dashboard tracks predicted against actual late orders each week, with a capacity check.
+
+## What's in it
+
+| | |
+|---|---|
+| Data warehouse | Oracle → DuckDB → Snowflake · snowflake schema: 6 dimensions, 5 facts, 2 bridges, 13 of 13 tests, totals reconciled to the cent |
+| Notebooks | `03_foundation` · `04_descriptive` · `05_diagnostic` · `08_predictive` · `09_prescriptive` |
+| Dashboards | `06_scorecard.xlsx` (Excel) · `07_issue_tree.pbip` (Power BI) · `10_closed_loop.twb` (Tableau), each also as a PDF |
+| Reports | Architecture and schema diagrams, a 24 × 36 in poster, a business deck and a 14-slide technical deck |
+
+## What is checked, and what isn't
+
+**Checked:**
+
+- 13 of 13 data tests pass; totals reconcile to the cent.
+- The route-and-size table matches the LightGBM challenger on the same inputs and months.
+- Every made part starts before its parent; every work centre's busiest day stays at or below today's.
+- Dashboards opened and refreshed in Excel, Power BI Desktop and Tableau Public.
+
+**Not checked, or limits of the solution:**
+
+- Planners allow 7.0 more days on average, so lead times get longer.
+- Final Assembly is over capacity on 38 days today, with or without the plan.
+- The table cannot say which day's orders will be late.
+- No live trial yet: next is releasing real work orders with the allowance table and refitting it every month.
 
 ## Seven stages, seven files
 
@@ -105,3 +180,7 @@ Project ③ of three connected supply chain projects: ① Walmart M5 (forecast a
 6. Open `notebooks/08_predictive.ipynb` and run all cells after Notebook 05. It fetches `presentation` from Snowflake when the local warehouse lacks it, adds the schema `forecast`, puts it back into Snowflake and writes `data/exports/08_predictive/`.
 7. Open `notebooks/09_prescriptive.ipynb` and run all cells after Notebook 08. It puts its four `forecast` tables back into Snowflake and writes `data/exports/09_prescriptive/`.
 8. Open `dashboards/10_closed_loop.twb` in Tableau Public or Tableau Desktop. It reads the four extracts Notebook 09 writes to `data/exports/10_closed_loop/` by their full path on this Mac; if the folder moves, point Tableau to the new place when it asks.
+
+## Built with
+
+Python · DuckDB (SQL) · Oracle Autonomous Database · Snowflake · LightGBM · Excel · Power BI · Tableau Public
